@@ -1,0 +1,77 @@
+Title: SW-611: Let the run config and --set choose the study groups
+Branch: tram/sw-611-study-group-precedence
+Target: master
+Reviewers: Gilad, Avichai
+Tickets: SW-611 (related: SW-589, SW-606)
+
+A run could ask for one pair of study groups and silently train on another, usually the default L-RAD vs LC.
+Cause: the config layers (defaults, run config, --set) were merged key by key, so a default control_groups list stayed next to a run's control_group or study_profile and won.
+Fix: before each merge, the loader drops the lower study group keys that the higher layer replaces. The default groups and the pipeline stages are unchanged.
+"Tests" is the number of new unit test cases for that item (each parameter variant counts as one).
+
+
+SW-611: Study group precedence
+35 new tests
+
+Run config ignored - Fixed - Tests: 4
+Issue: A run config's control_group, positive_group, or study_profile lucia / relive had no effect.
+Fix: A single label or list replaces that class (control or positive) only, and a profile replaces both classes.
+
+--set ignored - Fixed - Tests: 6
+Issue: --set lost to the run config's lists in the same way, also on a finished run (--run-dir).
+Fix: --set now beats the run config and a finished run's resolved config; a changed profile replaces both classes, and repeating the current profile keeps the groups.
+
+Both forms of a class - Fixed - Tests: 5
+Issue: With control_group and control_groups both set (or the positive pair), the list won silently.
+Fix: Setting both in one file or on the command line is a config error; empty values do not count as set.
+
+Groups over a lab profile - Fixed - Tests: 2
+Issue: Groups set over a lower study_profile lab were ignored.
+Fix: This is an error that points to features.lab, or to study_profile custom with both groups named.
+
+Profile removed without groups - Fixed - Tests: 6
+Issue: With the new precedence, study_profile custom or "" over a profile, with a class left unnamed, would fall back to the built-in NOT_LC / LC.
+Fix: This is a config error. Run configs that list both groups, and finished runs, keep their groups.
+
+List in a single-label key - Fixed - Tests: 3
+Issue: With the new precedence, a list in control_group or positive_group would become one label such as "['A', 'B']".
+Fix: This is a config error that points to control_groups / positive_groups.
+
+Holdout lists not following - Fixed - Tests: 9
+Issue: The holdout stage reads holdout.control_groups / positive_groups before features, so changing a class in features could leave holdout on the old groups.
+Fix: When a lower config lists them, a higher layer that changes that class must set the holdout list too, or [] to follow features; otherwise the config fails to load.
+
+
+Effect on runs
+- A run config or --set that uses a single label, or relive / lucia without lists, now trains on those groups instead of L-RAD vs LC.
+- Configs with both forms of a class, groups over a lower lab profile, or a profile removed without both groups now fail to load.
+- A list in a single-label key now fails to load.
+- relive_beta_preprocess.yaml lists holdout.positive_groups, so changing the positive groups with --set now also needs --set holdout.positive_groups (on master, a list override left holdout on the old groups).
+- All tracked configs under configs/ give the same result as on master.
+- Finished runs replay unchanged without --set. To check which groups an earlier run really used, see features.control_groups / positive_groups in its resolved_config.yaml (and the holdout lists for holdout results).
+
+
+Not covered by this PR
+- An empty group list, a list key with no value, or a number as the list still gives NOT_LC (control) or LC (positive), as on master; with study_profile relive or lucia, the profile's group is used.
+- A number in a single-label key (control_group: 5) is taken as a group named "5"; on master it was ignored.
+- A misspelled key is ignored, as on master.
+- Group lists in the same file as study_profile lab are ignored, as on master.
+- model_reports.neg_label / pos_label that are already filled are not updated when the groups change; set them as well.
+- A study key (study: lucia / relive) only chooses the storage folders, not the groups, as on master.
+
+
+Test summary
+New unit tests: 35 test cases in tests/unit/test_study_labels.py, all passing (482 to 517 collected). 27 of them fail on master; the other 8 pass there and guard behaviour that must stay.
+This also fixes the system test test_unused_study_group_is_left_out[NOT_LC-L-RAD].
+
+Full suite on 1a09f59 (Windows): 509 passed, 6 expected failures, 2 failed, 1 collection error. Not run on Linux.
+
+The failures and the error also happen on master:
+- Failed (Windows only): test_resolve_run_dir_accepts_a_home_relative_lucia_runs_path (symlink rights).
+- Failed (Windows only): test_visualization_skips_unavailable_optional_report_inputs (path separator).
+- Collection error: tests/unit/test_protocol6_con_fact.py. The module scripts/protocol6_con_fact.py is missing (SW-610).
+
+Trial merge with the open SW-589 branches (preprocess-features, training-defaults, reports, estimation-tools): no code conflicts. Full suite on the merged code (Windows): 662 passed, 1 skipped, 6 expected failures, the SW-610 collection error.
+
+
+5 commits. The precedence rules are described in docs/pipeline_v2_configuration.md.

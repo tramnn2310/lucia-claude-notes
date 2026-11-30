@@ -7,3 +7,4 @@
 - [Always push the branch](always-push-branch.md) — push branch + tags after every commit (2-machine workflow); PR opened separately/later
 - [PR 3 stacked on PR 2](pr3-stacked-on-pr2.md) — when PR 2 merges, check PR 3's destination (should be master)
 - [SW-622 parked](sw622-parked-waiting-tony.md) — G17 ReLIVE overrides: waiting for Tony's reply since 2026-11-30
+- [Azure DevOps board](azure-devops-board.md) — eastgate-software / Nanose Medical / Nanose Medical Team only
