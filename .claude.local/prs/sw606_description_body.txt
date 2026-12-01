@@ -1,0 +1,65 @@
+Sets the default values given on SW-606. Merge SW-611 first: this branch contains it, because a run's own study groups must beat the new defaults.
+"Tests" is the number of new test cases for that item (each parameter variant counts as one).
+
+
+Default values - Tests: 8
+
+Setting: before -> LUCIA / ReLIVE
+- Groups: L-RAD vs LC -> NOT_LC vs LC / F0+F1 vs F3+F4
+- features.n_features: 20 -> 10 / 5
+- training.permutations: 200 -> 100 / 50
+- features.blind_test_percent: 0 -> 10 / 10
+- Holdout stage: off -> on / on
+- holdout.n_holdouts: 5 -> 10 / 10
+- holdout.test_percent: 20 -> 10 / 10
+
+- validation_only.yaml holds the LUCIA values. The new relive_defaults.yaml holds what differs for ReLIVE and is applied for study: relive (run config or --set). A run config and --set still beat both.
+- study_profile: relive now means F0+F1 vs F3+F4 (was F1 vs F3).
+- All other settings are unchanged.
+
+Please confirm: we read "10% test set" as a 10% blind test in normal training, plus 10% per holdout (kfold with 10 holdouts already gives this).
+
+
+Holdout on by default - Tests: 8
+Normal training stays on, so a default run does both.
+Issue: model_reports.source auto would then read the holdout run, which has no patient-level reports (the default level).
+Fix: auto reads the training run for patient-level reports, and the holdout run for cluster / trace levels or when training is off.
+
+
+Named blind patients - Tests: 5
+Issue: With a default blind_test_percent of 10, naming features.blind_test_patients would fail as "mutually exclusive".
+Fix: Naming patients in a run config or --set replaces the default share. Setting both in one place is still an error.
+
+
+Existing configs
+- Compared every tracked config under configs/ before and after.
+- relive_beta_preprocess.yaml and type1_61_crop_wp_m1_a070_pw2.yaml now set blind_test_percent: 0. Their other changed values are not used by their holdout mode.
+- example_lab_no_target.yaml keeps the earlier values (no lab values were given).
+- example_run_lucia.yaml and example_run_relive.yaml take the new defaults.
+- lucia550 overlays on an existing run (--run-dir) are unchanged. Used to start a new run, they now take the new defaults for anything they don't set.
+
+
+Effect on runs
+- Any run config or --set that leaves these settings out now gets the new values, including configs outside the repo. For lab runs, set the values you need.
+- Default runs take longer: ten holdouts on top of normal training (LUCIA: 10 x 100 permutations per model, plus 100).
+- Finished runs replay unchanged without --set.
+
+
+Not covered by this PR
+- ReLIVE reports still label the two classes F1 and F3, although each now holds two stages.
+- Adapted models for per-trace runs come with the training-defaults PR. Without it, per-trace runs use the legacy models.
+- Not run on real data; we haven't checked that the ReLIVE data has F0 patients.
+
+
+Test summary
+New tests: 21 cases (19 in tests/unit/test_default_config.py, 2 end-to-end in tests/system/test_pipeline_e2e.py), all passing. 11 of them fail without this change; the other 10 pass there and guard behaviour that must stay.
+Existing tests were updated for the new values. The system tests now name their own study groups (tests/system/synthetic_run.yaml), so they no longer depend on the defaults.
+
+Full suite on 40a1481 (Linux): 549 passed, 6 expected failures, 1 collection error. Not run on Windows.
+
+The error also happens without this change: tests/unit/test_protocol6_con_fact.py, because scripts/protocol6_con_fact.py is missing (SW-610).
+
+Trial merge with the open SW-589 branches (preprocess-features, training-defaults, estimation-tools): no code conflicts, only docs/pipeline_review_findings.md. Full suite on the merged code (Linux): 685 passed, 6 expected failures, the SW-610 collection error.
+
+
+3 commits, plus the merge of SW-611. The defaults are described in docs/pipeline_v2_configuration.md.
