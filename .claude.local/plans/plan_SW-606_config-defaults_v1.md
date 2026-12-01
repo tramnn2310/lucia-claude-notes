@@ -4,7 +4,7 @@
 - **Base:** `origin/master` `3bb79ed` + merge of `tram/sw-611-study-group-precedence` (`1a09f59`, approved, PR not opened). These defaults rely on its precedence rules.
 - **Branch:** `tram/sw-606-config-defaults`, worked in a separate worktree
 - **Date:** 2026-12-01 (Linux)
-- **Status:** implemented and pushed (`40a1481`, tag `sw606-review`); approved by Tram 2026-12-01; PR drafted, not opened. Note: `.claude.local/reviews/review_SW-606.md`.
+- **Status:** implemented and pushed (`40a1481`, tag `sw606-review`); approved by Tram 2026-12-01; PR opened by Tram 2026-12-01. Note: `.claude.local/reviews/review_SW-606.md`.
 
 ## Decisions
 

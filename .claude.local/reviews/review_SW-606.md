@@ -5,7 +5,7 @@
 - **Base:** `origin/master` `3bb79ed` + merge of SW-611 `1a09f59` (`d422645`)
 - **Tags:** `sw606-start` (`d422645`), `sw606-review` (`40a1481`), pushed
 - **Plan:** `.claude.local/plans/plan_SW-606_config-defaults_v1.md`
-- **Status:** approved by Tram 2026-12-01. PR draft: `.claude.local/prs/sw606_description.txt`; PR not opened. No Jira change, findings file not edited.
+- **Status:** approved by Tram 2026-12-01. PR opened by Tram 2026-12-01 (description: `.claude.local/prs/sw606_description.txt`). Jira In Progress, no new comment; findings file not edited.
 - **Merge order:** SW-611 must be in `master` first, or go in with this branch.
 
 Review diff: `git diff sw606-start sw606-review`
