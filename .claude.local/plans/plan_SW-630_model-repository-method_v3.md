@@ -3,7 +3,8 @@
 Status: approach accepted by Tram. Tickets 1-4 approved and created in Jira on
 2026-12-01 as sub-tasks of SW-630, assigned to Tram, status To Do:
 1 = SW-632, 2 = SW-633, 3 = SW-634, 4 = SW-635. Tickets 5-7 are still drafts, to
-be created after SW-633 and SW-634. No code changed.
+be created after SW-633 and SW-634. SW-632 In Progress since 2026-12-02 (plan:
+`plan_SW-632_release-package-fields_v1.md`). No code changed.
 
 v3 changes the order of work and adds codebase cleanup. Findings, target design
 and open questions stay in `plan_SW-630_model-repository-method_v2.md`.
