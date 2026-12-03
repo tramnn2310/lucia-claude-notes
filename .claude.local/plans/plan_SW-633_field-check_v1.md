@@ -69,7 +69,7 @@ Differences (parity risks):
    mean or median aggregation. A model trained with those cannot be served.
 2. Serving parses grid_cleaning_enabled, blip_filter_enabled and apply_overrides, but nothing else in nanose_infra uses them.
    A model trained with grid_clean, blip_filter or overrides on would be scored on signals prepared differently.
-3. Serving supports 9 feature types (skewness, kurtosis, iqr, gradient_skew, second_deriv_skew, inflection_points, peak
+3. Serving supports 11 feature types (skewness, kurtosis, iqr, gradient_skew, second_deriv_skew, inflection_points, peak
    positions, valley positions, peak_height_std, wavelet_entropy_scale_2, outlier_ratio). Lucia extracts many more
    (percentiles, cv, mad, gradient_kurtosis, direction_changes, time-series features). A model that selects one of those
    fails with "unsupported frozen feature".

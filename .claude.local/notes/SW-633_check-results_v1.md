@@ -57,7 +57,7 @@ n_init 10, cohesive, weighted_mean), feature sections and buffers, decision rule
 Seven differences:
 1. Prediction supports only fixed alignment, cohesive selection and weighted_mean. `lucia` also has majority selection and mean or median aggregation.
 2. The release carries grid cleaning, blip filter and overrides flags; nothing else in `nanose_infra` uses them. A model trained with them on would be scored on differently prepared signals.
-3. Prediction computes 9 feature types; `lucia` extracts many more (percentiles, cv, mad, gradient kurtosis, direction changes, time-series features). A model that selects one fails with "unsupported frozen feature".
+3. Prediction computes 11 feature types; `lucia` extracts many more (percentiles, cv, mad, gradient kurtosis, direction changes, time-series features). A model that selects one fails with "unsupported frozen feature".
 4. `lucia` trains on one breath; prediction scores every breath on purpose (customer requirement). The release stores the training breath but does not use it.
 5. Setting names differ (before_up_buffer vs before_up_trig, target_* vs fixed_target_length); no written mapping found.
 6. Prediction requires buffers above zero; `lucia` accepts 0 (feature_selection_mrmr_consensus.yaml sets both buffers to 0), so such a model fails release validation.
@@ -87,6 +87,17 @@ processing version (T9) is stored.
 - Tony: confirm differences 2 and 3; where the release builder lives; access to `etl-jobs`.
 - Tram: Google Cloud credentials or run folders, and the run IDs, for check 3.
 
+## Decisions after the checks
+
+- Avichai: the prediction code must handle all the features lucia can produce (difference 3 is a gap to close).
+  lucia `src/core/feature_extraction.py` defines about 86 feature types per section, plus percentiles and an
+  `n<count>_i<index>` naming scheme; prediction supports 11, and names differ (`skew` vs `skewness`).
+- T9 reworded to the signal preprocessing version (prediction code version the model was checked against);
+  signal engineering (ETL) not recorded, it barely changes (Avichai).
+- Check 3 results: `SW-633_check3-tracing-results_v1.md`.
+
 ## Log
+
+- 2026-12-03: report posted (comment 20545); check 4 comment updated with Avichai's feature decision; SW-633 Done.
 
 - 2026-12-02: checks 1, 2, 4 done; 3 and 5 blocked. Check 4 posted on SW-633.

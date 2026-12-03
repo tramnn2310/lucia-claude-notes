@@ -1,11 +1,39 @@
 # SW-632 What the release package stores (v1, 2026-12-02)
 
-Status: In Progress since 2026-12-02. DRAFT table for Tram's review; not yet sent to
-Gilad. No code changed. Shared page for Gilad (Basis and Answer columns, private until
-Tram shares it): https://claude.ai/artifact/3ntyETMvhZsCZz24swRAF3 . This file stays the
-source; the page adds a Basis column (serving code / run records / design) and an Answer
-dropdown (Keep / Change / Remove). Parent: SW-630, plan v3. Design background: plan v2, section
-"Release package groups".
+Status: Done, marked by Tram on 2026-12-03. Follow-ups below. No code changed.
+
+The current record is the review workbook `SW-632_release-package-review.xlsx`, kept by
+Tram on OneDrive. It was removed from the `lucia` repo and its branch
+`tram/sw-632-release-package-fields` deleted on 2026-12-03 (last commit 00d1a20). The table
+in this file is the v1 draft and does not carry the wording changes made in the workbook.
+The earlier shared page (https://claude.ai/artifact/3ntyETMvhZsCZz24swRAF3) is superseded.
+Parent: SW-630, plan v3. Design background: plan v2, section "Release package groups".
+
+## Review outcome (workbook as of 2026-12-03)
+
+- Avichai makes the decisions on the release package; no further confirmation needed.
+- Fields marked Keep: P1 to P3, P5 to P7, P9 to P11, T1 to T11.
+- Marked Change: P8 (make it part of P7), J6.
+- No answer entered yet: P4, J1 to J5, J7 to J9. Tram: these are mostly Keep, to be
+  filled in later.
+- Open point 3 (decision rule): stored in SQL, default grayzone 50-50, anyone can set it;
+  identity, value and timestamps are tracked.
+- Open point 5 (uncommitted code): warn to commit the code before running the pipeline.
+- Open point 6 (minimum performance): a baseline exists, shared by Avichai.
+- Decided (Avichai): the prediction code must handle all features `lucia` can produce.
+
+## Follow-ups
+
+- [ ] Fill in the empty answers (P4, J1 to J5, J7 to J9) in the OneDrive workbook.
+- [ ] Open point 1: patient identifiers, coded and restricted, or counts and hashes only.
+- [ ] Open point 4: single model, option A, B or C. Decides how the package gets built.
+- [ ] Open point 2: write down which metrics and groups were chosen (now only "Answered").
+- [ ] J6: write the new wording.
+- [ ] J4 and J5 now say "experiment" while T3, J8 and open point 1 say "patients"; settle
+      the comparison unit.
+- [ ] Open point 6: record the baseline numbers and where they are stored.
+- [ ] Delete the backup `C:\10. NANOSE\SW-632_release-package-review_backup_2026-12-03.xlsx`
+      once the OneDrive copy is checked.
 
 ## Plan
 
@@ -103,3 +131,6 @@ Recommendation: A now. B is only needed if a partial release must be served.
 
 - 2026-12-02: v1 drafted. SW-632 moved to In Progress.
 - 2026-12-02: built the shared page (rev 8), not yet shared with Gilad.
+- 2026-12-02: shared page could not be shared; moved the review to an Excel workbook.
+- 2026-12-03: workbook moved to OneDrive; repo copy and branch removed. Tram marked
+  SW-632 done.

@@ -12,3 +12,5 @@
 - [Task description format](task-description-format.md) — every new task for Tram: Scope + Definition of Done
 - [SW-630 extends existing pipeline](sw630-extend-existing-pipeline.md) — decided 2026-12-01; plan v2; serving code is outside lucia
 - [Avichai decides release package](avichai-decides-release-package.md) — Avichai's workbook answers are final; no Gilad/Tony confirmation
+- [Signal engineering and Tony's scope](signal-engineering-and-tony-scope.md) — ETL = signal engineering; release package phase needs no Tony input
+- [Jira comments under Tram](jira-comments-under-tram.md) — post Jira comments under Tram's name, in Tram's voice, after approval
