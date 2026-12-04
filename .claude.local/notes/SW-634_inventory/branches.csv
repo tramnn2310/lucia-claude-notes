@@ -1,0 +1,98 @@
+branch,last_commit,author,ahead,behind,merged,active,files_changed
+origin/gilad/relive_type5_beta,2026-12-03,Gilad,27,46,False,True,108
+origin/tram/sw-606-config-defaults,2026-12-01,Nguyen Ngoc Tram,9,0,False,True,19
+origin/tram/sw-611-study-group-precedence,2026-11-30,tramnn2310,5,16,False,True,6
+origin/tram/sw-589-estimation-tools,2026-11-27,tramnn2310,7,16,False,True,11
+origin/tram/sw-589-preprocess-features,2026-11-27,tramnn2310,36,16,False,True,47
+origin/tram/sw-589-reports,2026-11-27,tramnn2310,0,1,True,False,0
+origin/tram/sw-589-training-defaults,2026-11-27,tramnn2310,53,16,False,True,89
+origin/eran/ee30-nested-estimator-eran57-pin,2026-11-26,Eran Fishbein,8,45,False,True,39
+origin/avichai/lucia_and_reprots,2026-11-23,avichait,1,45,False,True,22
+origin/eran/breath-point-default-on-master,2026-11-18,Eran Fishbein,5,45,False,True,25
+origin/eran/breath-point-default-w4,2026-11-18,Eran Fishbein,14,46,False,True,121
+origin/eran/eran-reports-companion,2026-11-18,Eran Fishbein,6,45,False,True,39
+origin/eran/breath-point-on-master-nov15,2026-11-17,Eran Fishbein,26,46,False,True,128
+origin/eran/campaign-stack-on-master-nov15,2026-11-17,Eran Fishbein,11,46,False,True,113
+origin/gilad/pipeline_sensor_clusters,2026-11-15,Gilad,13,46,False,True,30
+origin/eran/preprocess-plateau-norm-on-master,2026-11-12,Eran Fishbein,0,47,True,False,0
+origin/parallel_holdouts_PR,2026-11-11,Gilad,0,49,True,False,0
+origin/PR_branch_report_updates,2026-11-10,Gilad,0,64,True,False,0
+origin/tony/sw-568-test-mechanism,2026-11-10,ndthanh20,0,54,True,False,0
+origin/gilad_pr_9_NOV,2026-11-09,Gilad,1,67,False,True,1
+origin/eran/new-trig-eran-cliff-share,2026-11-08,Eran Fishbein,14,104,False,True,52
+origin/eran/post-pr-continuation-cloud,2026-11-05,Eran Fishbein,5,104,False,True,21
+origin/avichai/eran-reproduction-check,2026-11-04,Avichai Toubi,1,80,False,True,18
+origin/avichai/signal_humid_combination,2026-11-03,avichait,3,119,False,True,33
+origin/avichai/update_notebooks,2026-11-03,AvichaiToubi,0,79,True,False,0
+origin/avichai/pipeline_v2_merge_scoped,2026-11-02,AvichaiToubi,0,81,True,False,0
+origin/eran/type1-61-reproducible-wave,2026-11-02,Eran Fishbein,4,104,False,True,23
+origin/eran/w144-abmerge-reproducible-wave,2026-11-02,Eran Fishbein,5,104,False,True,31
+origin/gilad/pipeline_v2_merge,2026-11-01,Gilad,0,90,True,False,0
+origin/gilad/PR38,2026-10-29,Gilad,0,117,True,False,0
+origin/pipeline_v2_pr_clean_code,2026-10-25,Gilad,24,152,False,True,410
+origin/tony/sw553-iam-db-notebooks,2026-10-05,ndthanh20,0,116,True,False,0
+origin/lenny/post_pipeline,2026-09-29,Lenny Aharon,42,122,False,False,82
+origin/eran/post-pr-continuation,2026-09-26,Eran Fishbein,0,108,True,False,0
+origin/tony/unified-model-dashboard-cloudbuild,2026-09-19,ndthanh20,3,120,False,False,2
+origin/lab_experiment_query,2026-09-14,ndthanh20,1,122,False,False,1
+origin/eran/pipeline-v2-oof-tsf-mrmr-anchors-master-ready,2026-09-10,Eran Fishbein,1,122,False,False,30
+origin/eran/pipeline-v2-oof-tsf-mrmr-anchors-pr,2026-09-10,Eran Fishbein,0,121,True,False,0
+origin/eran/mrmr-consensus-master-ready,2026-09-08,Eran Fishbein,1,122,False,False,3
+origin/avichai/model_pipeline1_0_1_upgrades,2026-09-07,AvichaiToubi,0,123,True,False,0
+origin/eran/preprocess,2026-09-06,Eran Fishbein,24,152,False,False,49
+origin/eran/preprocessing-and-patient-report,2026-09-06,Eran Fishbein,1,136,False,False,9
+origin/lenny/pipeline-v2-focused,2026-08-31,Lenny Aharon,0,134,True,False,0
+origin/gilad/pipeline_dev,2026-08-26,Gilad,8,152,False,False,54
+origin/lenny/new_pipe,2026-08-25,Lenny Aharon,34,136,False,False,107
+origin/eran/pipeline-v2-oof,2026-08-24,Eran Fishbein,16,152,False,False,44
+origin/eran/grid-noclust-12,2026-08-23,Eran Fishbein,4,152,False,False,78
+origin/eran/pipeline-v2-oof-blip-tuple,2026-08-20,Eran Fishbein,3,152,False,False,22
+origin/eran/pipeline-v2-oof-tsf12,2026-08-20,Eran Fishbein,3,136,False,False,12
+origin/save_trying,2026-08-20,Eran Fishbein,61,577,False,False,0
+origin/avichai/merge_model_pipeline_gilad,2026-08-13,AvichaiToubi,0,137,True,False,0
+origin/lenny/data_change_may,2026-08-04,Lenny Aharon,10,235,False,False,52
+origin/eran/hive_tsf_blind_on_lab,2026-08-02,Eran Fishbein,54,577,False,False,0
+origin/gilad/spiking_master_merge,2026-07-16,Gilad Feinberg,1,169,False,False,5
+origin/eran/pipeline_for_lab_without_data2,2026-07-13,Eran Fishbein,50,577,False,False,0
+origin/gilad/master_merge_2026_06_11,2026-06-11,Gilad,0,228,True,False,0
+origin/avichai/notebook_updates,2026-06-09,ndthanh20,3,284,False,False,1
+origin/tony/upgrade_investigate_in_cloud,2026-06-02,ndthanh20,2,301,False,False,8
+origin/gilad_master_rawsignalcut_pr,2026-05-01,Gilad,0,283,True,False,0
+origin/ood_implement,2026-04-28,Lenny Aharon,0,250,True,False,0
+origin/lenny/features_unsupervised,2026-04-27,Lenny Aharon,0,253,True,False,0
+origin/gilad/limonene_spiking,2026-04-12,Gilad,73,577,False,False,0
+origin/tony/create_spiking_pipeline,2026-04-12,tonyn,2,284,False,False,16
+origin/avichai/remove_label_scheme_and__added_notebooks,2026-03-30,AvichaiToubi,0,289,True,False,0
+origin/tony/refactor_lucia_repo,2026-03-30,Avichai Toubi,0,299,True,False,0
+origin/features_unsupervised,2026-03-29,Lenny Aharon,0,285,True,False,0
+origin/lenny/NFLD_Feb26,2026-03-27,Lenny Aharon,0,288,True,False,0
+origin/gilad_clustering,2026-03-19,Gilad,20,308,False,False,84
+origin/gilad/merge_clustring,2026-03-08,Gilad,0,306,True,False,0
+origin/gilad/Lucia_jan11,2026-03-05,Gilad,40,303,False,False,37
+origin/lenny/Lucia_jan11,2026-02-26,Lenny Aharon,0,298,True,False,0
+origin/eran/try_new_ali,2026-02-11,Eran Fishbein,38,306,False,False,58
+origin/eran/basic_analyse_clinic,2026-02-04,Eran Fishbein,1,315,False,False,1
+origin/avichai/fixes_to_label_scheme,2026-02-03,AvichaiToubi,0,316,True,False,0
+origin/eran/confunding_factors_pipeline,2026-02-03,Eran Fishbein,0,314,True,False,0
+origin/avichai/Lucia_jan11_from_lenny,2026-02-01,AvichaiToubi,21,354,False,False,42
+origin/avichai/add_cloud_pipeline,2026-02-01,AvichaiToubi,136,312,False,False,36
+origin/gilad/url_embeddings,2026-02-01,Gilad Feinberg,3,318,False,False,1
+origin/gilad/relive,2026-01-18,Gilad Feinberg,0,436,True,False,0
+origin/gilad/Lucia_results_updated_jan11,2026-01-13,Gilad,2,363,False,False,23
+origin/avichai/new_label_scheme,2026-01-12,AvichaiToubi,0,447,True,False,0
+origin/gilad/lucia,2026-01-11,Gilad Feinberg,0,451,True,False,0
+origin/gilad/model_result,2026-01-11,Gilad Feinberg,0,454,True,False,0
+origin/lenny/Lucia_results_updated_jan11,2026-01-11,lenny aharon,0,480,True,False,0
+origin/eran/copy_of_lenny_adding_tuning,2025-12-31,Eran Fishbein,1,482,False,False,12
+origin/lenny/adding_tuning,2025-12-29,lenny aharon,4,485,False,False,25
+origin/eran/pipeline_for_lab,2025-12-01,Eran Fishbein,1,486,False,False,32
+origin/avichai/merging_branches,2025-11-30,AvichaiToubi,0,503,True,False,0
+origin/LUCIA_dataset_explore,2025-11-29,Gilad,0,508,True,False,0
+origin/NFLD_aug24_results,2025-11-06,lenny aharon,2,558,False,False,9
+origin/results_AUG25,2025-09-16,Gilad,0,555,True,False,0
+origin/main_Lenny,2025-08-04,Gilad Feinberg,0,559,True,False,0
+origin/main_Lenny_fixes,2025-08-04,Gilad Feinberg,0,559,True,False,0
+origin/veiwing_AN_data,2025-07-30,Gilad,2,549,False,False,14
+origin/gilad_updates_2025_24_07,2025-07-24,Gilad,0,558,True,False,0
+origin/per_patient_analysis,2025-06-29,Gilad Feinberg,1,566,False,False,3
+origin/update_manual_cleaning_by_xlsx,2025-06-26,Gilad,0,570,True,False,0

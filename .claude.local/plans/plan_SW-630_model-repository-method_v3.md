@@ -8,7 +8,7 @@ be created after SW-633 and SW-634. SW-632 In Progress since 2026-12-02 (plan:
 
 Update 2026-12-03: SW-633 Done (report: comment 20545). Ticket 5 created as SW-642
 (scope revised: warn on uncommitted code, not block, per open point 5). SW-634 In
-Progress (plan: `plan_SW-634_codebase-inventory_v1.md`). Tickets 6-7 still drafts.
+Progress (plan: `plan_SW-634_codebase-inventory_v2.md`). Tickets 6-7 still drafts.
 Avichai decided the prediction code must handle all lucia features: one shared
 feature implementation with same-output tests needs its own ticket (prediction code,
 outside the release package phase).

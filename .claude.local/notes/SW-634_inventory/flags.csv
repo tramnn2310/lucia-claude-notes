@@ -1,0 +1,288 @@
+path,area,type,lines,purpose,main_author,last_commit,commits_90d,entry_point,reached_from,imported_by_n,canonical,flags,notes
+README.md,root,.md,44,,lenny aharon,2026-11-02,2,,,0,,,
+cloudbuild.yaml,root,.yaml,133,,AvichaiToubi,2026-11-03,4,,,0,,,
+configs/datasets/61_TYPE1/61_TYPE1_fold_plan.json,configs,.json,289,,Eran Fishbein,2026-11-01,1,,,0,,,
+configs/datasets/61_TYPE1/61_TYPE1_manifest.json,configs,.json,46,,Eran Fishbein,2026-11-01,1,,,0,,,
+configs/datasets/61_TYPE1/trace_drops.csv,configs,.csv,,,Eran Fishbein,2026-11-01,1,,,0,,,
+configs/datasets/LUCIA550/ood_test_only_patients.json,configs,.json,38,,Gilad,2026-11-01,1,,,0,,,
+configs/experiments/feature_selection_mrmr_consensus.yaml,configs,.yaml,34,,Eran Fishbein,2026-09-10,1,,,0,,config named nowhere,
+configs/experiments/pipeline_v2_balanced_rf_tuning.yaml,configs,.yaml,82,,Lenny Aharon,2026-08-31,0,,,0,,,
+configs/experiments/pipeline_v2_easy_ensemble_tuning.yaml,configs,.yaml,53,,Lenny Aharon,2026-08-31,0,,,0,,,
+configs/experiments/pipeline_v2_xgboost_tuning.yaml,configs,.yaml,100,,Lenny Aharon,2026-08-31,0,,,0,,,
+configs/pipeline/example_lab_no_target.yaml,configs,.yaml,51,,Gilad,2026-11-09,2,,,0,,,
+configs/pipeline/example_run_lucia.yaml,configs,.yaml,44,,AvichaiToubi,2026-11-03,3,,,0,,,
+configs/pipeline/example_run_relive.yaml,configs,.yaml,42,,Gilad,2026-11-09,2,,,0,,config named nowhere,
+configs/pipeline/experiments/lucia550/holdout_550_mrmr_sites.yaml,configs,.yaml,51,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/experiments/lucia550/holdout_550_site_grid.yaml,configs,.yaml,43,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/experiments/lucia550/holdout_550_test_only.yaml,configs,.yaml,41,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/experiments/lucia550/holdout_kfold10_rm35.yaml,configs,.yaml,74,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/experiments/lucia550/holdout_random5x10.yaml,configs,.yaml,40,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/experiments/relive_beta_preprocess.yaml,configs,.yaml,179,,Gilad,2026-11-09,2,,,0,,conflict risk,changed on 3 active branches
+configs/pipeline/experiments/type1_61_crop_wp_m1_a070_pw2.yaml,configs,.yaml,141,,Gilad,2026-11-11,3,,,0,,conflict risk,changed on 4 active branches
+configs/pipeline/models/balanced_rf_aggregated_tuned_lucia_legacy.yaml,configs,.yaml,17,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/models/balanced_rf_trace_based_legacy.yaml,configs,.yaml,23,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/models/easy_ensemble_adapted.yaml,configs,.yaml,17,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/models/easy_ensemble_tuned_lucia_legacy.yaml,configs,.yaml,13,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/models/random_forest_adapted.yaml,configs,.yaml,29,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/models/xgboost_adapted.yaml,configs,.yaml,25,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/models/xgboost_aggregated_tuned_lucia_legacy.yaml,configs,.yaml,20,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/models/xgboost_trace_based_legacy.yaml,configs,.yaml,22,,AvichaiToubi,2026-11-02,1,,,0,,,
+configs/pipeline/validation_only.yaml,configs,.yaml,410,,Gilad,2026-11-09,4,,,0,,conflict risk,changed on 13 active branches
+docs/GRID_CLEAN_PREPROCESSING.md,docs,.md,169,,Eran Fishbein,2026-11-18,5,,,0,,conflict risk,changed on 9 active branches
+docs/Gilad relive beta pipeline run.md,docs,.md,131,,Gilad,2026-11-05,1,,,0,,doc may be stale,"1 named files changed later, e.g. src/core/stages/model_reports.py"
+docs/HOLDOUT_TRAINING.md,docs,.md,229,,Gilad,2026-11-19,4,,,0,,conflict risk,changed on 5 active branches
+docs/NEW_VM_SETUP.md,docs,.md,477,,AvichaiToubi,2026-11-02,2,,,0,,,
+docs/NOTEBOOK_MIGRATION.md,docs,.md,27,,Lenny Aharon,2026-08-31,0,,,0,,doc may be stale,"5 named files changed later, e.g. notebooks/pipeline/01_preprocessing.ipynb"
+docs/PIPELINE_V2_ARCHITECTURE.md,docs,.md,1044,,Gilad,2026-11-05,6,,,0,,doc may be stale; conflict risk,"1 named files changed later, e.g. src/core/pipeline_runner.py | changed on 3 active branches"
+docs/PIPELINE_V2_MERGE_HANDOFF.md,docs,.md,525,,AvichaiToubi,2026-11-02,3,,,0,,doc may be stale,"7 named files changed later, e.g. docs/HOLDOUT_TRAINING.md"
+docs/PIPELINE_V2_OOF_TSF_MRMR.md,docs,.md,33,,AvichaiToubi,2026-11-02,3,,,0,,doc may be stale; conflict risk,"1 named files changed later, e.g. docs/HOLDOUT_TRAINING.md | changed on 4 active branches"
+docs/PIPELINE_V2_QUICKSTART.md,docs,.md,156,,Gilad,2026-11-05,3,,,0,,,
+docs/PIPELINE_V2_USER_GUIDE.md,docs,.md,546,,Gilad,2026-11-02,5,,,0,,doc may be stale; conflict risk,"2 named files changed later, e.g. src/core/pipeline_runner.py | changed on 3 active branches"
+docs/PR38.pptx,docs,.pptx,,,Gilad,2026-10-28,2,,,0,,,
+docs/REPRESENTATION_PROJECT_ONBOARDING.md,docs,.md,479,,Gilad,2026-11-05,1,,,0,,,
+docs/REPRESENTATION_PROJECT_ONBOARDING.pptx,docs,.pptx,,,Gilad,2026-11-05,1,,,0,,,
+docs/SCHEMA_COLUMNS.md,docs,.md,81,,Eran Fishbein,2026-09-26,1,,,0,,doc may be stale,"2 named files changed later, e.g. src/core/study_labels.py"
+docs/TYPE1_61_CROP_WP_M1_A070_PW2_HANDOFF.md,docs,.md,242,,Eran Fishbein,2026-11-02,6,,,0,,conflict risk,changed on 10 active branches
+docs/download_dataset.md,docs,.md,237,,Gilad,2026-11-05,1,,,0,,,
+docs/download_dataset.pptx,docs,.pptx,,,Gilad,2026-11-05,1,,,0,,,
+docs/pipeline_review_findings.md,docs,.md,772,,tramnn2310,2026-11-27,36,,,0,,conflict risk,changed on 5 active branches
+docs/pipeline_v2_canonical_modules.md,docs,.md,77,,Gilad,2026-11-09,1,,,0,,doc may be stale,"1 named files changed later, e.g. src/visualization/model_report.py"
+docs/pipeline_v2_configuration.md,docs,.md,594,,Gilad,2026-11-05,7,,,0,,conflict risk,changed on 16 active branches
+docs/shared_datasets.md,docs,.md,157,,AvichaiToubi,2026-11-03,2,,,0,,,
+model_dashboard/Dockerfile.builder,model_dashboard,Dockerfile,11,,ndthanh20,2026-09-16,1,,,0,,,
+model_dashboard/README.md,model_dashboard,.md,132,,ndthanh20,2026-11-03,2,,,0,,,
+model_dashboard/__init__.py,model_dashboard,.py,2,Model dashboard builder and service helpers.,ndthanh20,2026-09-16,1,,,0,,,
+model_dashboard/blip_enrichment.py,model_dashboard,.py,338,Optional Cloud SQL enrichment for modified-signal blip factors.,ndthanh20,2026-09-16,1,,dashboard,1,,,
+model_dashboard/breath_v2_adapter.py,model_dashboard,.py,968,Adapter from breath_pipeline_v2 outputs to the model dashboard bundle.,ndthanh20,2026-09-16,1,,dashboard,1,,,
+model_dashboard/builder.py,model_dashboard,.py,42,Build a processed model-dashboard bundle from pipeline output artifacts.,ndthanh20,2026-09-16,1,yes,,0,,,
+model_dashboard/builder_requirements.txt,model_dashboard,.txt,4,,ndthanh20,2026-09-16,1,,,0,,,
+model_dashboard/service/Dockerfile,model_dashboard,Dockerfile,13,,ndthanh20,2026-09-16,1,,,0,,,
+model_dashboard/service/__init__.py,model_dashboard,.py,2,Cloud Run viewer service for processed model dashboard bundles.,ndthanh20,2026-09-16,1,,,0,,,
+model_dashboard/service/app.py,model_dashboard,.py,2758,Flask service that serves processed model dashboard bundles from GCS/local disk.,ndthanh20,2026-09-19,3,yes,,0,,very large,
+model_dashboard/service/requirements.txt,model_dashboard,.txt,5,,ndthanh20,2026-09-16,1,,,0,,,
+model_dashboard/storage.py,model_dashboard,.py,81,Storage helpers for local paths and Google Cloud Storage prefixes.,ndthanh20,2026-09-16,1,,dashboard,2,,,
+notebooks/General/Clinical_data_validity_check.ipynb,notebooks,.ipynb,555,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+notebooks/General/weekly_run.ipynb,notebooks,.ipynb,916,,AvichaiToubi,2026-11-01,2,notebook,,0,,,
+notebooks/avichai/RELIV_data analize.ipynb,notebooks,.ipynb,613,,AvichaiToubi,2026-11-01,2,notebook,,0,,,
+notebooks/avichai/algo_data_download.ipynb,notebooks,.ipynb,247,,AvichaiToubi,2026-11-03,1,notebook,,0,,,
+notebooks/avichai/algo_data_download.sh,notebooks,.sh,64,,AvichaiToubi,2026-11-03,1,,,0,,,
+notebooks/avichai/clinical_data_tests.ipynb,notebooks,.ipynb,113,,AvichaiToubi,2026-09-07,2,notebook,,0,,,
+notebooks/avichai/co2_100_breath_experiment.ipynb,notebooks,.ipynb,480,,AvichaiToubi,2026-11-01,1,notebook,,0,,,
+notebooks/avichai/co2_graph_analizer.ipynb,notebooks,.ipynb,99,,AvichaiToubi,2026-07-08,0,notebook,,0,,"old notebook, named nowhere",
+notebooks/avichai/co2_json_to_excel.ipynb,notebooks,.ipynb,109,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+notebooks/avichai/co2_second_exp_experiment.ipynb,notebooks,.ipynb,349,,AvichaiToubi,2026-11-01,1,notebook,,0,,,
+notebooks/avichai/ecrf_add_studygroup_rad.ipynb,notebooks,.ipynb,260,,AvichaiToubi,2026-11-01,1,notebook,,0,,,
+notebooks/avichai/lab_data_tests.ipynb,notebooks,.ipynb,291,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+notebooks/avichai/lab_experiment_data_download.ipynb,notebooks,.ipynb,538,,AvichaiToubi,2026-11-03,1,notebook,,0,,,
+notebooks/avichai/label_extraction.ipynb,notebooks,.ipynb,1243,,AvichaiToubi,2026-09-07,2,notebook,,0,,,
+notebooks/avichai/label_scheme_import.ipynb,notebooks,.ipynb,70,,AvichaiToubi,2026-09-07,2,notebook,,0,,broken imports,imports missing: utils.output.other.classification_report_import
+notebooks/avichai/lucia_data_analize.ipynb,notebooks,.ipynb,1121,,AvichaiToubi,2026-09-06,1,notebook,,0,,broken imports,imports missing: src.infra.labels
+notebooks/avichai/pipeline_data_tests.ipynb,notebooks,.ipynb,66,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+notebooks/avichai/protocol5_to_protocol6.ipynb,notebooks,.ipynb,218,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+notebooks/avichai/stabilization_analysis.ipynb,notebooks,.ipynb,112,,AvichaiToubi,2026-09-07,2,notebook,,0,,,
+notebooks/gilad/clustered_type2_data_preparation_2026_09_28.ipynb,notebooks,.ipynb,1218,,Gilad,2026-11-04,1,notebook,,0,,,
+notebooks/gilad/clustered_type2_feature_extraction_2026_09_28.ipynb,notebooks,.ipynb,712,,Gilad,2026-11-04,1,notebook,,0,,,
+notebooks/gilad/clustered_type2_reports.ipynb,notebooks,.ipynb,575,,Gilad,2026-11-04,1,notebook,,0,,,
+notebooks/gilad/clustered_type2_training.ipynb,notebooks,.ipynb,837,,Gilad,2026-11-04,1,notebook,,0,,,
+notebooks/gilad/grid_memory_governor.py,notebooks,.py,181,Pause / resume the grid's holdout processes so their projected peak memory fits in RAM (there is no swap).,Gilad,2026-11-01,1,yes,,0,,,
+notebooks/gilad/group_features_observe.ipynb,notebooks,.ipynb,101,,Gilad,2026-11-04,1,notebook,,0,,,
+notebooks/gilad/heatmaps_lucia.ipynb,notebooks,.ipynb,405,,Gilad,2026-11-05,3,notebook,,0,,,
+notebooks/gilad/heatmaps_lucia_by_type.ipynb,notebooks,.ipynb,481,,Gilad,2026-11-05,2,notebook,,0,,conflict risk,changed on 3 active branches
+notebooks/gilad/pipeline_v2_features_per_cluster.ipynb,notebooks,.ipynb,589,,Gilad,2026-11-04,1,notebook,,0,,,
+notebooks/gilad/pipeline_v2_holdout_model_reports.ipynb,notebooks,.ipynb,278,,Gilad,2026-11-01,1,notebook,,0,,,
+notebooks/gilad/pipeline_v2_holdout_training.ipynb,notebooks,.ipynb,79,,AvichaiToubi,2026-11-02,2,notebook,,0,,,
+notebooks/gilad/pipeline_v2_holdout_training_rm_features.ipynb,notebooks,.ipynb,138,,AvichaiToubi,2026-11-02,2,notebook,,0,,,
+notebooks/gilad/run_holdout_550_mrmr_grid.py,notebooks,.py,308,Run the site x k x selector holdout grid as parallel `lucia_pipeline.py holdout` processes.,AvichaiToubi,2026-11-02,2,yes,,0,,,
+notebooks/gilad/run_holdout_reports_grid.py,notebooks,.py,119,"Run pipeline_v2_holdout_model_reports.ipynb for every holdout run of a grid group, in parallel.",Gilad,2026-11-01,1,yes,,0,,,
+notebooks/gilad/site_grid_confounding_reports.py,notebooks,.py,129,"Cluster-level confounding reports (xlsx + html) for selected site-grid operating points,",Gilad,2026-11-01,1,yes,,0,,,
+notebooks/gilad/site_grid_greyzone_threshold_sweep.py,notebooks,.py,177,Sweep LOW_ACC x validation-ROC thresholds per holdout (plus pooled 'all') and model for the site-grid runs; score each,Gilad,2026-11-01,1,yes,personal notebooks,1,,,
+notebooks/gilad/site_grid_hit_reports.ipynb,notebooks,.ipynb,249,,Gilad,2026-11-01,1,notebook,,0,,,
+notebooks/gilad/site_leading_features.ipynb,notebooks,.ipynb,52,,Gilad,2026-11-01,1,notebook,,0,,,
+notebooks/lenny/archive/LUCIA_data_exploration.ipynb,notebooks,.ipynb,656,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.processing_aligned_june3
+notebooks/lenny/archive/Lenny_data_sets_NAFLD_OCTOBER_RELIVE_OCT_2025-Load Data.ipynb,notebooks,.ipynb,1177,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.visualization.patient_analysis; src.visualization.plot_updated_F
+notebooks/lenny/archive/Lung_cancer_Apr8_Breath2_type2_new_data.ipynb,notebooks,.ipynb,1569,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.visualization.clustering_aggregation_vis; src.visualization.ood_
+notebooks/lenny/archive/Lung_cancer_Dec22_Breath2.ipynb,notebooks,.ipynb,7525,,AvichaiToubi,2026-09-07,1,notebook,,0,,very large; broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.core.train_new; src.visualization.ood_analysis_plots; src.visual
+notebooks/lenny/archive/Lung_cancer_Dec22_Breath2_aggregate_signals.ipynb,notebooks,.ipynb,2423,,AvichaiToubi,2026-09-07,1,notebook,,0,,very large; broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.core.train_new; src.visualization.ood_analysis_plots; src.visual
+notebooks/lenny/archive/Lung_cancer_Dec22_Breath2_aggregate_signals_visualize.ipynb,notebooks,.ipynb,3060,,AvichaiToubi,2026-09-07,1,notebook,,0,,very large; broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.core.train_new; src.visualization.ood_analysis_plots; src.visual
+notebooks/lenny/archive/Lung_cancer_Feb15_Breath2_Sensor_Fusion_aggregate_signals_RI_new_labels.ipynb,notebooks,.ipynb,1365,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.Sensor_Fusion_Early_LUCIA; src.core.Sensor_Fusion_Feature_Extraction_LUCIA; src.core.processing_aligned_june3; 
+notebooks/lenny/archive/Lung_cancer_Jan22_Breath2_type1_aggregate_signals_RI_new_labels.ipynb,notebooks,.ipynb,2201,,AvichaiToubi,2026-09-07,1,notebook,,0,,very large; broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.core.train_new; src.visualization.clustering_aggregation_vis; sr
+notebooks/lenny/archive/Lung_cancer_Mar29_Breath2_unsupervised_features.ipynb,notebooks,.ipynb,1325,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.visualization.clustering_aggregation_vis; src.visualization.ood_
+notebooks/lenny/archive/Lung_cancer_Mat28_Breath2_type2_new_data.ipynb,notebooks,.ipynb,1571,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.processing_aligned_june3; src.core.train2; src.visualization.clustering_aggregation_vis; src.visualization.ood_
+notebooks/lenny/archive/Lung_cancer_May17_Breath2_sensor_fusion_2_7.ipynb,notebooks,.ipynb,837,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.Sensor_Array_LUCIA; src.core.processing_aligned_june3; src.core.train2; src.visualization.ood_analysis_plots; s
+notebooks/lenny/archive/Lung_cancer_Sep24_data_cleaning.ipynb,notebooks,.ipynb,1069,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.Feature_Extraction_BB_June3; src.core.processing_aligned_june3; src.core.train2; src.visualization.patient_anal
+notebooks/lenny/archive/NFLD_Dec10_Breath1.ipynb,notebooks,.ipynb,1153,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.Feature_Extraction_OOD_Aware; src.core.processing_aligned_june3; src.core.train2; src.visualization.confusion_m
+notebooks/lenny/archive/NFLD_Feature_Extraction_consistency_check.ipynb,notebooks,.ipynb,1697,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.Feature_Extraction_OOD_Aware; src.core.processing_aligned_june3; src.core.train2; src.visualization.confusion_m
+notebooks/lenny/archive/NFLD_Feb26_26_2_2.ipynb,notebooks,.ipynb,1142,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.Feature_Extraction_OOD_Aware; src.core.processing_aligned_june3; src.core.train2; src.visualization.confusion_m
+notebooks/lenny/archive/NFLD_Nov6_Breath1_OOD_pipeline.ipynb,notebooks,.ipynb,983,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.Feature_Extraction_OOD_Aware; src.core.processing_aligned_june3; src.core.train2; src.visualization.confusion_m
+notebooks/lenny/archive/PIPELINE_README.docx,notebooks,.docx,,,AvichaiToubi,2026-09-07,1,,,0,,,
+notebooks/lenny/archive/lucia_clustering_feb2026_generate_model_report.ipynb,notebooks,.ipynb,86,,AvichaiToubi,2026-09-07,1,notebook,,0,,,
+notebooks/lenny/archive/run_models.ipynb,notebooks,.ipynb,254,,AvichaiToubi,2026-09-07,1,notebook,,0,,broken imports,imports missing: src.core.train2; src.pipelines.run_ood_pipeline
+notebooks/pipeline/01_preprocessing.ipynb,notebooks,.ipynb,59,,AvichaiToubi,2026-11-02,5,notebook,,0,,,
+notebooks/pipeline/02_clustering.ipynb,notebooks,.ipynb,51,,Lenny Aharon,2026-08-31,0,notebook,,0,,,
+notebooks/pipeline/03_features.ipynb,notebooks,.ipynb,73,,Gilad,2026-10-29,2,notebook,,0,,,
+notebooks/pipeline/04_training.ipynb,notebooks,.ipynb,55,,Gilad,2026-10-29,2,notebook,,0,,,
+notebooks/pipeline/05_visualization.ipynb,notebooks,.ipynb,60,,Lenny Aharon,2026-08-31,0,notebook,,0,,,
+notebooks/pipeline/06_model_reports.ipynb,notebooks,.ipynb,74,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+notebooks/pipeline/full/01_preprocessing.ipynb,notebooks,.ipynb,58,,Gilad,2026-11-02,3,notebook,,0,,,
+notebooks/pipeline/full/02_clustering.ipynb,notebooks,.ipynb,50,,Lenny Aharon,2026-08-31,0,notebook,,0,,,
+notebooks/pipeline/full/03_features.ipynb,notebooks,.ipynb,60,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+notebooks/pipeline/full/04_partition_audit.ipynb,notebooks,.ipynb,243,,AvichaiToubi,2026-09-07,2,notebook,,0,,,
+notebooks/pipeline/full/04_training.ipynb,notebooks,.ipynb,72,,Gilad,2026-10-29,2,notebook,,0,,,
+notebooks/pipeline/full/05_visualization.ipynb,notebooks,.ipynb,60,,Lenny Aharon,2026-08-31,0,notebook,,0,,,
+notebooks/pipeline/full/06_model_reports.ipynb,notebooks,.ipynb,67,,AvichaiToubi,2026-09-06,1,notebook,,0,,,
+pytest.ini,root,.ini,7,,ndthanh20,2026-10-31,1,,,0,,,
+requirements-gpu-overlay-linux-py312.txt,root,.txt,12,,Lenny Aharon,2026-08-31,0,,,0,,,
+requirements-lock-linux-py312.txt,root,.txt,184,,Lenny Aharon,2026-08-31,0,,,0,,,
+requirements.txt,root,.txt,82,,lenny aharon,2026-11-01,3,,,0,,conflict risk,changed on 3 active branches
+requirements_advanced.txt,root,.txt,32,,Gilad,2026-07-07,0,,,0,,,
+requirements_pipeline.txt,root,.txt,29,,lenny aharon,2025-07-15,0,,,0,,,
+scripts/check_cuda.py,scripts,.py,72,Report NVIDIA / PyTorch CUDA status and run a tiny tensor smoke test.,Lenny Aharon,2026-08-31,0,yes,,0,,,
+scripts/delete_pipeline_run.py,scripts,.py,255,Delete one Pipeline V2 run from the local VM and from GCS.,Gilad,2026-11-05,1,yes,tests,1,,,
+scripts/estimate_holdout_run.py,scripts,.py,75,Score a pickle with the per-permutation models a holdout run saved.,Gilad,2026-11-01,1,yes,,0,,,
+scripts/fresh_vm_acceptance.sh,scripts,.sh,76,,AvichaiToubi,2026-11-02,2,,,0,,,
+scripts/gpu_l4_smoke.sh,scripts,.sh,27,,Lenny Aharon,2026-08-31,0,,,0,,,
+scripts/install_gpu_overlay.sh,scripts,.sh,20,,Lenny Aharon,2026-08-31,0,,,0,,,
+scripts/lucia_pipeline.py,scripts,.py,370,Run Pipeline V2 stages headlessly from one resolved configuration.,Gilad,2026-11-11,5,yes,other scripts; tests,2,,,
+scripts/lucia_pipeline_parallel.py,scripts,.py,37,lucia_pipeline.py with the holdout stage training its holdouts in parallel.,Gilad,2026-11-11,1,yes,,0,,,
+scripts/pin_type278_gilad_datasets.py,scripts,.py,174,Pin TYPE2/7/8_GILAD copies of the approved LAB WITHOUT_7_9 cohorts.,Eran Fishbein,2026-09-26,1,yes,tests,1,,one-off,
+scripts/pin_type2_batch1_drophuge2108ch17.py,scripts,.py,113,Drop the enormous TYPE2 Batch-1 raw spike (2108 ch17 b21) only.,Eran Fishbein,2026-09-26,1,yes,,0,,one-off,
+scripts/pin_type2_combined_drophuge2108ch17.py,scripts,.py,121,Drop the enormous TYPE2 combined raw spike (2108 ch17 b21) only.,Eran Fishbein,2026-09-26,1,yes,,0,,one-off,
+scripts/pin_type5_noch26_manualdrop14_datasets.py,scripts,.py,214,Pin updated TYPE5 cohorts with every ch26 and four reviewed traces removed.,Eran Fishbein,2026-09-26,1,yes,,0,,one-off,
+scripts/publish_clinical_dataset.py,scripts,.py,163,Validate and publish immutable multi-site clinical datasets.,Gilad,2026-10-28,1,yes,,0,,,
+scripts/run_pipeline_parity.py,scripts,.py,385,Execute frozen legacy notebooks safely and compare them with a Pipeline V2 run.,AvichaiToubi,2026-09-06,1,yes,tests,1,,,
+scripts/tune_pipeline_v2_balanced_rf.py,scripts,.py,74,Tune Balanced Random Forest from a completed Pipeline V2 feature run.,Lenny Aharon,2026-08-31,0,yes,,0,,,
+scripts/tune_pipeline_v2_easy_ensemble.py,scripts,.py,76,Tune Easy Ensemble from a completed Pipeline V2 feature run.,Lenny Aharon,2026-08-31,0,yes,,0,,,
+scripts/tune_pipeline_v2_xgboost.py,scripts,.py,71,Tune XGBoost from a completed Pipeline V2 feature run.,Lenny Aharon,2026-08-31,0,yes,,0,,,
+src/core/Feature_Extraction_BB_June3_LUCIA.py,src,.py,64,Backward-compatible re-exports.,Gilad,2026-09-10,3,,personal notebooks,7,not canonical,only personal notebooks or tests; not canonical,
+src/core/Single_signal_cluster.py,src,.py,865,,giladf,2026-09-10,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,13,canonical,conflict risk,changed on 3 active branches
+src/core/__init__.py,src,.py,1,Lung Cancer Detection Pipeline Package,lenny aharon,2025-07-20,0,,,0,,,
+src/core/balanced_rf_tuning.py,src,.py,662,Patient-aware Optuna tuning for Pipeline V2 Balanced Random Forest runs.,tramnn2310,2026-11-19,2,,other scripts; tests,4,,,
+src/core/blip_filter.py,src,.py,318,Invalidate otherwise-valid traces with excessive repair near the descent.,Eran Fishbein,2026-09-10,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,conflict risk,changed on 3 active branches
+src/core/config/__init__.py,src,.py,32,Public configuration API for the clinical pipeline.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,34,,,
+src/core/config/loader.py,src,.py,177,Three-layer loader for reproducible pipeline configuration.,Gilad,2026-11-05,5,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,conflict risk,changed on 3 active branches
+src/core/config/merge.py,src,.py,57,Pure helpers for layered pipeline configuration.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,,
+src/core/config/model.py,src,.py,150,Resolved pipeline configuration model and reproducible snapshot writing.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,9,,,
+src/core/config/paths.py,src,.py,196,Canonical local and GCS paths for the clinical pipeline.,Gilad,2026-11-05,3,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,16,,,
+src/core/config/validate.py,src,.py,1016,Fail-fast validation for pipeline configuration.,Gilad,2026-11-19,11,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,,conflict risk,changed on 18 active branches
+src/core/data_splitting.py,src,.py,108,Patient/file-level train-test split utilities.,AvichaiToubi,2026-09-07,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,1,,,
+src/core/easy_ensemble_tuning.py,src,.py,209,Patient-aware Optuna tuning for Pipeline V2 Easy Ensemble runs.,Gilad,2026-11-09,1,,other scripts; tests,2,,,
+src/core/ensemble_decisions.py,src,.py,374,Decision rules over the per-permutation predictions of a holdout training run.,Gilad,2026-11-01,1,,,0,,reached by no entry point,
+src/core/eran_preprocess.py,src,.py,711,Eran plateau preprocess — GRID_CLEAN defaults (minimal upstream surface).,Eran Fishbein,2026-11-12,5,,tests,2,,only tests use it; only personal notebooks or tests; conflict risk,changed on 9 active branches
+src/core/explainability.py,src,.py,105,Feature importance and SHAP values for the models used in the v2 pipeline.,Gilad,2026-11-01,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,1,,,
+src/core/feature_extraction.py,src,.py,2755,Unified feature extraction for the LUCIA pipeline.,Gilad,2026-11-09,10,yes,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,13,canonical,very large; conflict risk,changed on 3 active branches
+src/core/feature_selection_poolsel.py,src,.py,1056,Patient mRMR + bootstrap-consensus feature selection (GRID_CLEAN / WAVE1).,AvichaiToubi,2026-09-10,3,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,4,,conflict risk,changed on 8 active branches
+src/core/feature_selection_stable.py,src,.py,786,Stability-first stage-2 feature selection (Eran only).,Eran Fishbein,2026-09-10,1,,,0,,unused; reached by no entry point,
+src/core/feature_stability.py,src,.py,323,Patient-level feature-selection stability analysis for Pipeline V2.,Gilad,2026-11-09,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/core/grid_clean_preprocess.py,src,.py,802,GRID_CLEAN plateau preprocess — GRID_CLEAN defaults (minimal upstream surface).,AvichaiToubi,2026-11-19,7,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,4,,conflict risk,changed on 10 active branches
+src/core/holdout_estimation.py,src,.py,291,Score rows with the models a holdout run saved (``holdout.save_models: true``).,tramnn2310,2026-11-19,2,,other scripts; personal notebooks; tests,4,,,
+src/core/holdout_results.py,src,.py,361,Combine the per-holdout outputs of a holdout training run and score it.,AvichaiToubi,2026-11-02,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,conflict risk,changed on 4 active branches
+src/core/model_catalog.py,src,.py,138,Load and freeze the model definitions selected by Pipeline V2.,Gilad,2026-11-02,3,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,,,
+src/core/normalization.py,src,.py,69,Signal normalization registry for LUCIA.,Gilad Feinberg,2026-07-12,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,canonical,,
+src/core/override_scheme.py,src,.py,1136,Temporary schema overrides for LUCIA preprocessing.,Gilad,2026-11-05,3,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,4,canonical,conflict risk,changed on 3 active branches
+src/core/pandas_utils.py,src,.py,13,Shared pandas helpers for LUCIA core modules.,Gilad,2026-07-01,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,4,,,
+src/core/partition_testing.py,src,.py,1093,Patient-level train/validation/test partitioning and partition audits.,tramnn2310,2026-11-18,3,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,,,
+src/core/patient_folds.py,src,.py,181,Reproducible patient-disjoint folds for outer OOF evaluation.,Eran Fishbein,2026-09-10,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/core/pipeline_runner.py,src,.py,534,Headless orchestration for the reusable Pipeline V2 stage APIs.,Gilad,2026-11-26,5,,pipeline CLI; other scripts; tests,6,,conflict risk,changed on 3 active branches
+src/core/plateau_normalization.py,src,.py,583,Plateau-specific signal alignment and normalization.,Eran Fishbein,2026-11-12,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,,
+src/core/prediction_tables.py,src,.py,107,Tidy prediction tables and the metrics derived from them.,Gilad,2026-11-09,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,,
+src/core/preprocessing_persistence.py,src,.py,71,Row-retention controls for persisted preprocessing outputs.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/core/processing.py,src,.py,596,"Signal processing: cut, align, resample.",Gilad Feinberg,2026-09-26,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,9,canonical,,
+src/core/removal_audit.py,src,.py,1242,Pipeline audit trail for LUCIA.,giladf,2026-11-19,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,19,canonical,,
+src/core/results_store.py,src,.py,591,Immutable publication of completed Pipeline V2 run artifacts.,Gilad,2026-11-01,1,,pipeline CLI; other scripts; personal notebooks; tests,3,,,
+src/core/saved_model_inference.py,src,.py,184,Score new rows with the per-permutation models a holdout run saved (SAVE_MODELS=True).,Gilad,2026-11-01,1,,other scripts; personal notebooks; tests,1,,,
+src/core/schema_mapper.py,src,.py,639,Schema mapping for old and new LUCIA pickle formats.,Gilad Feinberg,2026-09-07,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,9,canonical,conflict risk,changed on 8 active branches
+src/core/sensor_fusion.py,src,.py,67,Unified sensor fusion API.,Gilad,2026-11-18,2,,tests,1,,only tests use it; only personal notebooks or tests,
+src/core/signal_alignment.py,src,.py,421,Dual-phase signal alignment.,Gilad Feinberg,2026-07-12,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/core/site_leading_features.py,src,.py,1059,Iterative one-vs-rest feature stability per ``site_name`` (or any label column).,Gilad,2026-11-19,3,yes,personal notebooks,1,,only personal notebooks or tests,
+src/core/stages/__init__.py,src,.py,79,Reusable Pipeline V2 stage APIs.,Gilad,2026-11-01,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,16,,conflict risk,changed on 3 active branches
+src/core/stages/clustering.py,src,.py,409,Reusable clustering stage preserving the production notebook algorithm.,Gilad,2026-10-29,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,,
+src/core/stages/features.py,src,.py,1311,Reusable feature stage preserving the production notebook algorithm.,Gilad,2026-11-19,8,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,9,,conflict risk,changed on 11 active branches
+src/core/stages/holdout.py,src,.py,1470,Holdout training stage: per-holdout feature selection + Monte-Carlo training.,Gilad,2026-11-19,7,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,10,,conflict risk,changed on 8 active branches
+src/core/stages/model_reports.py,src,.py,961,Reusable confounding-factor report stage for Pipeline V2 training outputs.,tramnn2310,2026-11-26,6,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,4,,,
+src/core/stages/preprocessing.py,src,.py,704,Reusable preprocessing stage preserving the production notebook algorithm.,Gilad,2026-11-19,6,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,6,,conflict risk,changed on 13 active branches
+src/core/stages/training.py,src,.py,885,Reusable model-training stage preserving the production notebook setup.,Eran Fishbein,2026-11-19,12,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,8,,conflict risk,changed on 9 active branches
+src/core/stages/visualization.py,src,.py,506,Reusable visualization stage for persisted Pipeline V2 artifacts.,Gilad,2026-11-05,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/core/study_labels.py,src,.py,226,Study-profile label helpers for LUCIA / RELIVE / LAB_NO_TARGET runs.,Gilad,2026-11-09,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,7,,,
+src/core/train.py,src,.py,2255,------------------------------,Gilad,2026-11-18,8,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,10,canonical,very large; conflict risk,changed on 4 active branches
+src/core/training_accelerator.py,src,.py,157,Resolve CPU/CUDA accelerators for training and hyperparameter tuning.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,,
+src/core/training_session_tracker.py,src,.py,232,Training-session parameter tracker (separate from the pipeline removal ``Tracker``).,Gilad,2026-11-01,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/core/trigger_detection.py,src,.py,332,Raw-derivative UP/DOWN landmark detection for GRID_CLEAN preprocessing.,Gilad,2026-11-05,3,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,conflict risk,changed on 6 active branches
+src/core/v2_pipeline_run.py,src,.py,1619,"Pipeline V2 run identities, local artifact paths, and manifests.",Gilad,2026-11-19,6,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,47,canonical,,
+src/core/xgboost_tuning.py,src,.py,252,Patient-aware Optuna tuning for Pipeline V2 XGBoost runs.,Gilad,2026-11-09,1,,other scripts; tests,2,,,
+src/datasets/__init__.py,src,.py,50,"Shared, versioned clinical dataset publishing and caching.",Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,7,,,
+src/datasets/clinical_extract.py,src,.py,239,"Secure, parameterized Cloud SQL extraction for clinical dataset snapshots.",AvichaiToubi,2026-11-09,4,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,conflict risk,changed on 3 active branches
+src/datasets/contract.py,src,.py,125,Versioned structural contracts for clinical dataset snapshots.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,,,
+src/datasets/gcs_store.py,src,.py,254,Immutable GCS publication and verified local caching for datasets.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/datasets/inspect_worker.py,src,.py,32,One-shot worker for memory-isolated pickle inspection.,Lenny Aharon,2026-08-31,0,yes,,0,,only personal notebooks or tests,
+src/datasets/manifest.py,src,.py,401,Clinical dataset inspection and immutable manifest generation.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,4,,,
+src/utils/config.py,src,.py,53,Configuration file for storing constant paths and other configuration variables.,lenny aharon,2025-07-20,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,,,
+src/utils/data_utils.py,src,.py,838,,lenny aharon,2026-05-05,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,17,,conflict risk,changed on 3 active branches
+src/utils/gcs_utils.py,src,.py,460,Helpers for uploading and downloading files to/from Google Cloud Storage.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,15,,conflict risk,changed on 3 active branches
+src/utils/model_utils.py,src,.py,408,Model Utilities for Saving and Loading Trained Models,lenny aharon,2026-02-01,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,7,,,
+src/utils/rebuild_prediction_tables.py,src,.py,240,Rebuild tidy per-sample prediction tables from existing holdout run output.,Gilad,2026-11-01,1,yes,,0,,only personal notebooks or tests,
+src/visualization/feature_and_patient_score_report.py,src,.py,1165,"Patient-level OOF score, feature, blip, and collection-date report.",Nguyen Ngoc Tram,2026-11-26,2,yes,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/visualization/heat_vis.py,src,.py,3198,,Gilad,2026-11-04,2,,personal notebooks,6,,only personal notebooks or tests; very large; conflict risk,changed on 3 active branches
+src/visualization/lab_batch_day_group_report.py,src,.py,411,"Batch-day report: one four-panel image per collection day, control vs positive.",Eran Fishbein,2026-09-26,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/visualization/lab_feature_window_report.py,src,.py,546,Feature-window report: where each selected feature is measured on the trace.,Eran Fishbein,2026-09-26,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
+src/visualization/model_report.py,src,.py,8737,Generate HTML reports for per-patient model results.,Gilad,2026-11-26,9,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,18,canonical,very large; conflict risk,changed on 4 active branches
+src/visualization/partition_report.py,src,.py,1050,Plotly HTML report for a partition audit.,tramnn2310,2026-11-18,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,,
+src/visualization/shap_plots.py,src,.py,177,"SHAP beeswarm (""summary"") plot and feature-importance bars.",Gilad,2026-11-01,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,1,,,
+src/visualization/unit_report.py,src,.py,3062,,Gilad,2026-11-05,2,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,canonical,very large,
+tests/conftest.py,tests,.py,188,Shared fixtures for the LUCIA test suite.,ndthanh20,2026-11-03,2,,,0,,,
+tests/invariants/test_feature_invariants.py,tests,.py,101,Invariants of signal feature extraction.,ndthanh20,2026-11-03,2,,,0,,,
+tests/invariants/test_row_conservation.py,tests,.py,66,Row conservation through preprocessing: every input row is kept or audited.,ndthanh20,2026-10-31,1,,,0,,,
+tests/invariants/test_split_invariants.py,tests,.py,137,Invariants of the patient-level blind-test and validation splits.,ndthanh20,2026-11-03,2,,,0,,,
+tests/invariants/test_varied_input.py,tests,.py,118,"Preprocessing on mixed input: several study groups, breath counts and lengths.",ndthanh20,2026-10-31,1,,,0,,,
+tests/system/test_holdout_extract_only_e2e.py,tests,.py,72,SW-589 G18 end to end: an extract-only features stage gives the same holdout results.,tramnn2310,2026-11-19,1,,,0,,,
+tests/system/test_pipeline_e2e.py,tests,.py,270,"End-to-end Pipeline V2 runs on synthetic data (no GCS, no real patient data).",ndthanh20,2026-11-03,2,,tests,1,,,
+tests/unit/test_balanced_rf_tuning.py,tests,.py,161,,Lenny Aharon,2026-08-31,0,,,0,,,
+tests/unit/test_blip_filter.py,tests,.py,42,,Eran Fishbein,2026-09-10,1,,,0,,,
+tests/unit/test_clustering_stage.py,tests,.py,228,Tests for the reusable Pipeline V2 clustering stage.,Eran Fishbein,2026-09-10,1,,,0,,,
+tests/unit/test_core_restructure.py,tests,.py,372,Unit tests for LUCIA core restructure modules.,AvichaiToubi,2026-09-07,2,,,0,,,
+tests/unit/test_dataset_contract_columns.py,tests,.py,71,Input data validation: the clinical dataset contract on synthetic frames.,ndthanh20,2026-10-31,1,,,0,,,
+tests/unit/test_dataset_publishing.py,tests,.py,389,Tests for immutable multi-site dataset publication and caching.,AvichaiToubi,2026-11-03,2,,,0,,,
+tests/unit/test_delete_pipeline_run.py,tests,.py,166,Tests for deleting one local pipeline run and its GCS results folder.,Gilad,2026-11-05,1,,,0,,,
+tests/unit/test_easy_ensemble_tuning.py,tests,.py,126,,Lenny Aharon,2026-08-31,0,,,0,,,
+tests/unit/test_eran_preprocess_path.py,tests,.py,136,"The Eran plateau preprocess runs, and the amplitude knob reaches its output.",Eran Fishbein,2026-11-12,1,,,0,,,
+tests/unit/test_feature_and_patient_score_report.py,tests,.py,58,Tests for the feature-and-patient score report helpers.,Nguyen Ngoc Tram,2026-11-26,1,,,0,,,
+tests/unit/test_feature_extraction_values.py,tests,.py,111,Known-answer tests for RobustSignalAnalyzer feature values.,ndthanh20,2026-10-31,1,,,0,,,
+tests/unit/test_feature_selection_poolsel_formula.py,tests,.py,245,,Eran Fishbein,2026-09-10,1,,,0,,conflict risk,changed on 5 active branches
+tests/unit/test_features_stage.py,tests,.py,456,Tests for the reusable Pipeline V2 features stage.,Eran Fishbein,2026-11-09,7,,tests,1,,conflict risk,changed on 9 active branches
+tests/unit/test_gilad_cut_window.py,tests,.py,109,Gilad cut-window override for short LAB recordings.,Eran Fishbein,2026-09-26,1,,,0,,,
+tests/unit/test_grid_clean_doc.py,tests,.py,46,SW-589 L19: GRID_CLEAN_PREPROCESSING.md must only name things that exist.,tramnn2310,2026-11-18,1,,,0,,,
+tests/unit/test_grid_clean_drop_audit.py,tests,.py,98,"SW-589 M11: GRID_CLEAN drops must reach the removal audit, not only stdout.",tramnn2310,2026-11-19,1,,,0,,,
+tests/unit/test_holdout_extract_only.py,tests,.py,137,SW-589 G18: a holdout run extracts features once and leaves selection to each holdout.,tramnn2310,2026-11-19,1,,,0,,,
+tests/unit/test_holdout_overlays.py,tests,.py,98,Holdout overlay configs: reruns of the holdout stage on an existing run.,AvichaiToubi,2026-11-02,4,,,0,,,
+tests/unit/test_holdout_stage.py,tests,.py,435,Tests for the Pipeline V2 holdout training stage.,Gilad,2026-11-01,4,,,0,,conflict risk,changed on 6 active branches
+tests/unit/test_lab_batch_day_group_report.py,tests,.py,136,"Batch-day report: per-exam records, shared limits, one directory per style.",Eran Fishbein,2026-09-26,1,,,0,,,
+tests/unit/test_lab_feature_window_report.py,tests,.py,112,"Feature-window report: geometry mirrors extraction, layout is deterministic.",Eran Fishbein,2026-09-26,1,,,0,,,
+tests/unit/test_lucia_confounding_report.py,tests,.py,147,Tests for build_lucia_confounding_factor_report (SW-589 W8 report group).,Nguyen Ngoc Tram,2026-11-26,1,,,0,,,
+tests/unit/test_model_reports_stage.py,tests,.py,677,Tests for the reusable Pipeline V2 model-report stage.,tramnn2310,2026-11-26,9,,,0,,conflict risk,changed on 3 active branches
+tests/unit/test_partition_audit_scope.py,tests,.py,58,SW-589 L16: the partition audit must say what it checked.,tramnn2310,2026-11-18,1,,,0,,,
+tests/unit/test_partition_sizes.py,tests,.py,55,"SW-589 L1, L2: validation draw sizes match what the code and docs claim.",tramnn2310,2026-11-18,1,,,0,,,
+tests/unit/test_patient_folds.py,tests,.py,68,,Eran Fishbein,2026-09-10,1,,,0,,,
+tests/unit/test_pipeline_config.py,tests,.py,530,Tests for the portable pipeline-v2 configuration foundation.,Gilad,2026-11-05,7,,,0,,conflict risk,changed on 9 active branches
+tests/unit/test_pipeline_notebooks.py,tests,.py,198,Smoke tests for canonical thin Pipeline V2 notebooks.,Lenny Aharon,2026-08-31,0,,,0,,,
+tests/unit/test_pipeline_parity.py,tests,.py,89,Tests for the production-data legacy parity harness.,Lenny Aharon,2026-08-31,0,,,0,,,
+tests/unit/test_pipeline_runner.py,tests,.py,315,Tests for the headless Pipeline V2 orchestrator.,Gilad,2026-11-26,7,,tests,1,,,
+tests/unit/test_plateau_amplitude_norm.py,tests,.py,60,Unit tests for Eran plateau amplitude normalization (zscore / L2).,Eran Fishbein,2026-11-12,3,,,0,,,
+tests/unit/test_preprocessing_persistence.py,tests,.py,71,Tests for preprocessing persistence profiles.,Lenny Aharon,2026-08-31,0,,,0,,,
+tests/unit/test_preprocessing_stage.py,tests,.py,595,Tests for the reusable Pipeline V2 preprocessing stage.,Gilad,2026-11-05,3,,,0,,conflict risk,changed on 11 active branches
+tests/unit/test_protocol6_con_fact.py,tests,.py,278,Tests for the Protocol 5 + Protocol 6 -> con_fact merge.,AvichaiToubi,2026-11-01,1,,,0,,,
+tests/unit/test_removal_audit_visits.py,tests,.py,70,"SW-589 G12: the removal audit counts remaining visits, not only files and patients.",tramnn2310,2026-11-19,1,,,0,,,
+tests/unit/test_results_store.py,tests,.py,245,Tests for immutable publication of Pipeline V2 run results.,Gilad,2026-11-02,3,,,0,,,
+tests/unit/test_sensor_fusion.py,tests,.py,42,,tramnn2310,2026-11-18,1,,,0,,,
+tests/unit/test_shared_fixtures.py,tests,.py,120,Tests for the shared synthetic-data and config fixtures in tests/conftest.py.,ndthanh20,2026-11-03,2,,,0,,,
+tests/unit/test_study_labels.py,tests,.py,246,Tests for study-profile / LAB_NO_TARGET label resolution.,Gilad,2026-11-09,4,,,0,,,
+tests/unit/test_threshold_fallback.py,tests,.py,70,"SW-589 L5, L6: ThresholdClassifier must not fall back to 0.5 silently.",tramnn2310,2026-11-18,1,,,0,,,
+tests/unit/test_trace_mode_config.py,tests,.py,168,"SW-589 G22: the per-trace keys agree, checked when the config is loaded.",tramnn2310,2026-11-19,1,,,0,,,
+tests/unit/test_training_accelerator.py,tests,.py,82,CPU-safe tests for accelerator resolution and optional GPU helpers.,Lenny Aharon,2026-08-31,0,,,0,,,
+tests/unit/test_training_seed.py,tests,.py,33,SW-589 L3: the training seed must cover NumPy's global RNG as well as Python's.,tramnn2310,2026-11-18,1,,,0,,,
+tests/unit/test_training_stage.py,tests,.py,758,Tests for the reusable Pipeline V2 training stage.,Gilad,2026-11-19,10,,,0,,conflict risk,changed on 8 active branches
+tests/unit/test_trigger_detection_anchors.py,tests,.py,92,,tramnn2310,2026-11-18,2,,,0,,,
+tests/unit/test_tsf_feature_extraction.py,tests,.py,169,,Eran Fishbein,2026-11-09,4,,,0,,,
+tests/unit/test_type1_61_crop_wp_handoff_config.py,tests,.py,291,"The published TYPE1-61 crop_wp operating point, as pipeline-v2 config.",Gilad,2026-11-11,7,,,0,,conflict risk,changed on 7 active branches
+tests/unit/test_v2_pipeline_run.py,tests,.py,350,Tests for backward-compatible and portable pipeline run management.,Gilad,2026-11-19,4,,,0,,,
+tests/unit/test_visualization_stage.py,tests,.py,280,Tests for the reusable Pipeline V2 visualization stage.,Gilad,2026-11-05,2,,,0,,,
+tests/unit/test_weekly_run_study_group.py,tests,.py,103,,AvichaiToubi,2026-11-01,1,,,0,,,
+tests/unit/test_xgboost_tuning.py,tests,.py,136,,Lenny Aharon,2026-08-31,0,,,0,,,

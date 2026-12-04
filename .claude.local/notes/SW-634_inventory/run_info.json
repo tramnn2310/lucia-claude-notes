@@ -1,0 +1,27 @@
+{
+ "repo_head": "3bb79ed",
+ "date": "2026-12-04",
+ "items": 287,
+ "edges": 462,
+ "branches": 97,
+ "canonical_found": [
+  "src/core/Single_signal_cluster.py",
+  "src/core/feature_extraction.py",
+  "src/core/normalization.py",
+  "src/core/override_scheme.py",
+  "src/core/processing.py",
+  "src/core/removal_audit.py",
+  "src/core/schema_mapper.py",
+  "src/core/train.py",
+  "src/core/v2_pipeline_run.py",
+  "src/visualization/model_report.py",
+  "src/visualization/unit_report.py"
+ ],
+ "not_canonical_found": [
+  "Feature_Extraction_BB_June3_LUCIA.py",
+  "processing_aligned_june3.py",
+  "train2.py",
+  "train_imbalance_new.py",
+  "train_new.py"
+ ]
+}
