@@ -148,3 +148,22 @@ Steps 2-4 scripted: about 1 day. Sheet draft: 0.5 day. Owner review and agreemen
 - 2026-12-04: step 3 done. `scripts/sw634/flags.py`, results in `notes/SW-634_inventory/flags.csv` and
   README (85 of 287 flagged; duplicates measured: only eran_preprocess vs grid_clean_preprocess, 71%).
   Next: step 4 bucket inventory (needs gcloud here or the other machine), then step 5 workbook.
+- 2026-12-04: step 4 done on the Windows machine (gcloud re-login). `scripts/sw634/bucket.py`; results in
+  `notes/SW-634_inventory/bucket_*.csv` and README. Main finding: 87% of objects and 203 of 211 `manifest.json` files (not distinct runs)
+  are in `model_runs/<person>`, outside the documented layout and `runs list`. Next: step 5 workbook.
+- 2026-12-04: counted distinct top-level runs: about 104 (13 listable-format + 91 without a dataset block,
+  all Eran's, copied into avichai/avichait); `runs list` finds 3. Details in notes README.
+- 2026-12-04: step 5 draft built: `docs/SW-634_codebase-inventory.xlsx` on lucia branch
+  `tram/sw-634-codebase-inventory` (from master 3bb79ed, upstream removed; not committed). Generator:
+  `scripts/sw634/workbook.py`. Sheets: Read me, Problems (P1-P11 with options), Code, Scripts, Notebooks,
+  Configs, Docs and root, Branches, Bucket, Must keep working, Proposed layout. Flag rule fix: 83 flagged.
+  Waiting for review point B (Tram).
+- 2026-12-04: Tram: the workbook will not be committed; Tram uploads it to OneDrive. Tram reviews and wants to
+  understand every item before sending it for review. ndthanh20 = Tony (owner mapping updated).
+- 2026-12-04: Tram: order changed. The proposal came too early. Current state = checks run and problems
+  found (steps 2-4). Next, Tram continues finding and understanding problems, then writes the proposed
+  solutions and decisions herself; only then is a review workbook prepared for owners. The step 5 draft
+  workbook is not shared.
+- 2026-12-04: option B: the draft workbook stays a private working file. Committed on lucia branch
+  `tram/sw-634-codebase-inventory` (2eca67b, `git add -f` since `*.xlsx` is ignored) and pushed. No PR.
+  When the workbook is complete, Tram moves it to OneDrive to share and deletes the branch.

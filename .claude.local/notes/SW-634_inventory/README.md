@@ -53,14 +53,14 @@ Repo: lucia master `3bb79ed` (fetched 2026-12-04). Script: `.claude.local/script
 - Git history without rename tracking: moved files show the move date as first commit
   (e.g. all of `notebooks/lenny/archive` shows 2026-09-07).
 - Author names are not merged yet: Gilad / Gilad Feinberg / giladf, Lenny Aharon / lenny aharon,
-  tramnn2310 / Nguyen Ngoc Tram. `ndthanh20` is the main author of `model_dashboard/`; identity to confirm.
+  tramnn2310 / Nguyen Ngoc Tram. `ndthanh20` (Tony, per Tram 2026-12-04) is the main author of `model_dashboard/`.
 - Notebook outputs were not read; only code and markdown cells.
 - Bucket not covered yet (step 4).
 
 # SW-634 step 3: flags (2026-12-04)
 
 Script: `.claude.local/scripts/sw634/flags.py` (rules from the plan). Output: `flags.csv` (287 rows: purpose
-from each module's docstring, which entry points reach it, flags, notes). 85 items flagged. A flag
+from each module's docstring, which entry points reach it, flags, notes). 83 items flagged (85 before a rule fix on 2026-12-04). A flag
 proposes a decision; it does not make one.
 
 | Flag | Items | Main cases |
@@ -97,3 +97,74 @@ proposes a decision; it does not make one.
 | `processing.py` vs `signal_alignment.py` | 8% | Different alignment methods |
 | `feature_selection_stable.py` vs `feature_selection_poolsel.py` | 10% | Different methods; the first is unused |
 | lucia scoring vs `nanose_infra.prediction` | not measured | Known duplicate across repos (SW-633): preprocessing, features, scoring |
+
+# SW-634 step 4: bucket inventory (2026-12-04)
+
+Script: `.claude.local/scripts/sw634/bucket.py`. Input: `gcloud storage ls -l "gs://nanose_ml/**"` (kept in
+the session scratchpad, not in the repo: object names only). Output: `bucket_prefixes.csv` (totals per
+folder, depth 1-4) and `bucket_folders.csv` (one row per experiment, dataset or person-run folder, with the
+record it holds). No object was opened.
+
+**Total:** 15,342 objects, 48.3 GB.
+
+| Area | Objects | GB | In documented layout (`PIPELINE_V2_ARCHITECTURE.md`, "Shared GCS layout") | `manifest.json` files (run, child and dataset) |
+|---|---|---|---|---|
+| `datasets_models/lucia/datasets` | 80 | 23.6 | yes | 9 dataset manifests |
+| `datasets_models/lucia/results` | 1,744 | 1.7 | yes | 8 |
+| `datasets_models/relive/{datasets,results}` | 93 | 2.5 | no (doc covers lucia only) | 6 dataset manifests, 0 run |
+| `model_runs/<person>` (avichai, avichait, eran, gilad) | 13,108 | 19.9 | no | 203 |
+| `model_runs/api models` (release 20261007) | 301 | 0.3 | no | release manifest |
+| `Gilad_data` | 15 | 0.2 | no | none |
+
+## Findings
+
+1. **Most run records are outside the documented, discoverable place.** (Layout: `docs/PIPELINE_V2_ARCHITECTURE.md` lines 131-195; `runs list` = `discover_shared_runs` in `src/core/results_store.py`, which searches only `datasets_models/lucia/results` and lists only top-level run manifests.) `model_runs/` holds 87% of objects and
+   203 `manifest.json` files (run and child records, 43 of them in copied folders, see 2); the published results folder holds 8. Distinct top-level runs not yet counted. `runs list` only sees the results folder,
+   so most runs cannot be found with the tool built for it.
+2. **Whole runs copied between person folders.** `model_runs/avichait/{lucia_197, reliv_56, reliv_61}` are
+   identical (every file name and size) to three folders in `model_runs/eran/`: 2,384 objects, 3.6 GB.
+   `avichai` and `avichait` are two folders for one person.
+3. **Same intermediate files stored many times.** `processed.pkl`, `clustered.pkl`, `features_all.pkl`
+   repeat 10-60 times inside runs: about 10.3 GB extra counting only files over 20 MB.
+4. **Results folders with no run record:** 138 of 143 experiment folders (lucia and relive results). 121 of them (Eran's
+   `LI_TYPE2_BP`, `RI_TYPE2_BP`) hold only 3 audit spreadsheets each; `relive/results` has no manifest at all.
+5. **Results path differs from the doc.** Clinical datasets add a `sites_<...>` level
+   (`<dataset>/sites_<...>/<owner>/<experiment>/<run>`); other datasets do not. The doc shows neither
+   consistently.
+6. **Unpublished datasets in use.** 5 dataset folders have no `manifest.json` (lucia: `LI_TYPE2_BP`,
+   `RI_LI_TYPE2_BP`, `RI_TYPE2`, `BB_type2_additional_cadidates_2026_12_03`; relive:
+   `eran_abmerge_rest75_exactonset`). The doc says such a dataset "is not considered published", yet results
+   exist for two of them.
+7. **Datasets copied into run folders:** 16 `clinical_pin` folders (50 files) inside `model_runs/`.
+8. **Documented promoted-model location is empty.** `datasets_models/lucia/models/` does not exist; the only
+   release lives in `model_runs/api models/`, without training records (SW-633).
+9. **Unrecorded folders:** `Gilad_data/` (4 folders, no record) and `_iam-smoke-tests/` (1 object).
+
+These tie directly to Gilad's pain point: a model's data and configuration are hard to find because runs
+sit in personal folders outside the place the tools search, often copied, and often without a record.
+
+Terms: "run record" is our own term (since SW-633) for the files lucia writes to describe a run, mainly
+`manifest.json`; also the ad hoc `publication.json` / `study.json`. "Published" for datasets follows
+`PIPELINE_V2_ARCHITECTURE.md` lines 167-178 (manifest = publication commit marker).
+
+## Distinct top-level runs (2026-12-04, follow-up to step 4)
+
+Read only the identifying keys of all 226 `manifest.json` files in `nanose_ml` (scripts in the session
+scratchpad; nothing saved but counts). "Listable" uses the same test as `discover_shared_runs`
+(`run_name` and a non-empty `dataset`).
+
+| Manifest kind | `datasets_models/` | `model_runs/` |
+|---|---|---|
+| Top-level run, listable format | 3 | 11 (avichai 6, eran 2, gilad 2, avichait 1 = copy of a run elsewhere) |
+| Top-level run, no `dataset` block (older format, no `schema_version`) | 0 | 171 (eran 91, avichai 40, avichait 40) |
+| Child records (feature, holdout, model run) | 3 | 21 |
+| Dataset manifests | 13 standard (lucia 8, relive 5) + 2 in other formats | 0 |
+| Derived report | 2 | 0 |
+
+- **Distinct top-level runs: about 104.** 13 in the listable format (after removing the copy) and 91 distinct
+  `run_name`s without a `dataset` block. All 91 come from Eran's folder; the 40 in `avichai` and the 40 in
+  `avichait` reuse Eran's run names, i.e. copies (most sit in `.../extractions/` folders).
+- **`runs list` can find 3 of them** (about 3%). 10 more are in the listable format but stored in
+  `model_runs/`. The 91 without a `dataset` block would not be listed even if published, because the tool
+  requires it; 81 of the 171 copies also have no git commit.
+- Why those manifests have no `dataset` block was not checked (possibly runs from local pickle files).

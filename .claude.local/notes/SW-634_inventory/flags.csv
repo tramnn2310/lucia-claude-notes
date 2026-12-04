@@ -213,13 +213,13 @@ src/datasets/__init__.py,src,.py,50,"Shared, versioned clinical dataset publishi
 src/datasets/clinical_extract.py,src,.py,239,"Secure, parameterized Cloud SQL extraction for clinical dataset snapshots.",AvichaiToubi,2026-11-09,4,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,3,,conflict risk,changed on 3 active branches
 src/datasets/contract.py,src,.py,125,Versioned structural contracts for clinical dataset snapshots.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,,,
 src/datasets/gcs_store.py,src,.py,254,Immutable GCS publication and verified local caching for datasets.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
-src/datasets/inspect_worker.py,src,.py,32,One-shot worker for memory-isolated pickle inspection.,Lenny Aharon,2026-08-31,0,yes,,0,,only personal notebooks or tests,
+src/datasets/inspect_worker.py,src,.py,32,One-shot worker for memory-isolated pickle inspection.,Lenny Aharon,2026-08-31,0,yes,,0,,,
 src/datasets/manifest.py,src,.py,401,Clinical dataset inspection and immutable manifest generation.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,4,,,
 src/utils/config.py,src,.py,53,Configuration file for storing constant paths and other configuration variables.,lenny aharon,2025-07-20,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,5,,,
 src/utils/data_utils.py,src,.py,838,,lenny aharon,2026-05-05,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,17,,conflict risk,changed on 3 active branches
 src/utils/gcs_utils.py,src,.py,460,Helpers for uploading and downloading files to/from Google Cloud Storage.,Lenny Aharon,2026-08-31,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,15,,conflict risk,changed on 3 active branches
 src/utils/model_utils.py,src,.py,408,Model Utilities for Saving and Loading Trained Models,lenny aharon,2026-02-01,0,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,7,,,
-src/utils/rebuild_prediction_tables.py,src,.py,240,Rebuild tidy per-sample prediction tables from existing holdout run output.,Gilad,2026-11-01,1,yes,,0,,only personal notebooks or tests,
+src/utils/rebuild_prediction_tables.py,src,.py,240,Rebuild tidy per-sample prediction tables from existing holdout run output.,Gilad,2026-11-01,1,yes,,0,,,
 src/visualization/feature_and_patient_score_report.py,src,.py,1165,"Patient-level OOF score, feature, blip, and collection-date report.",Nguyen Ngoc Tram,2026-11-26,2,yes,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,
 src/visualization/heat_vis.py,src,.py,3198,,Gilad,2026-11-04,2,,personal notebooks,6,,only personal notebooks or tests; very large; conflict risk,changed on 3 active branches
 src/visualization/lab_batch_day_group_report.py,src,.py,411,"Batch-day report: one four-panel image per collection day, control vs positive.",Eran Fishbein,2026-09-26,1,,pipeline CLI; other scripts; pipeline notebooks; personal notebooks; tests,2,,,

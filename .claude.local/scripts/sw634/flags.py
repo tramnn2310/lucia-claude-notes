@@ -84,7 +84,7 @@ for p, r in items.items():
         flags.append("only tests use it")
     if code and p.startswith("src/") and not used_by and r["entry_point"] != "yes":
         flags.append("reached by no entry point")
-    elif code and p.startswith("src/") and set(used_by) <= {"tests", "personal notebooks"}:
+    elif code and p.startswith("src/") and used_by and set(used_by) <= {"tests", "personal notebooks"}:
         flags.append("only personal notebooks or tests")
     if r["canonical"] == "not canonical":
         flags.append("not canonical")
