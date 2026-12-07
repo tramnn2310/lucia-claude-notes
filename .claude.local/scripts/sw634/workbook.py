@@ -154,7 +154,7 @@ def decide(p, f):
     if p.startswith("notebooks/pipeline/"):
         return "Keep (production notebooks)", ""
     if p.endswith(".ipynb"):
-        return "Owner decides (see Must keep working)", ""
+        return f"Owner decides (see {USE_SHEET})", ""
     return "Keep", ""
 
 
@@ -167,6 +167,8 @@ def risk(f):
     return "; ".join(out)
 
 
+# Renamed by Tram on 2026-12-07 (was "Must keep working"); placed right after Read me.
+USE_SHEET = "Files must still work after fix"
 ANSWERS = ["Agree", "Change", "Keep instead", "Remove instead"]
 
 
@@ -272,7 +274,7 @@ sheet("Bucket", ["Folder (nanose_ml)", "Owner (proposed)", "Objects", "GB", "Old
                  "In documented layout", "Proposed decision", "Problem", "Owner answer", "Comment"],
       bucket_rows, [62, 14, 9, 8, 11, 11, 40, 10, 44, 8, 13, 25], answer_col=11, answer_values=ANSWERS)
 
-# ---- Must keep working ------------------------------------------------------------------------
+# ---- Files must still work after fix (was 'Must keep working') ------------------------------------------------------------------------
 USE = ["Yes, weekly", "Yes, rarely", "No"]
 cli = ["run", "stage", "holdout", "publish-results", "publish-model", "publish-models", "runs list", "runs pull"]
 mk = [[f"lucia_pipeline.py {c}", "Pipeline command", "Gilad", ""] for c in cli]
@@ -282,9 +284,12 @@ for p in scripts:
 for p in nbs:
     if p.startswith("notebooks/pipeline/") or p.startswith("notebooks/gilad/"):
         mk.append([p, "Notebook", owner(items[p]["main_author"]), ""])
+    elif f"see {USE_SHEET}" in decide(p, flags[p])[0]:
+        # 2026-12-07: every notebook the Notebooks sheet sends here must be listed here
+        mk.append([p, "Notebook", item_owner(p, items[p]["main_author"]), flags[p]["purpose"]])
 for p in ("model_dashboard/builder.py", "model_dashboard/service/app.py", "cloudbuild.yaml"):
     mk.append([p, "Dashboard / build", owner(items[p]["main_author"]), flags[p]["purpose"]])
-sheet("Must keep working", ["What", "Kind", "Main user (proposed)", "Purpose", "Do you still use this?", "Comment"],
+sheet(USE_SHEET, ["What", "Kind", "Main user (proposed)", "Purpose", "Do you still use this?", "Comment"],
       [r + ["", ""] for r in mk], [52, 16, 18, 50, 16, 30], answer_col=5, answer_values=USE)
 
 # ---- Proposed layout -------------------------------------------------------------------------
@@ -312,10 +317,12 @@ info = [
     ("SW-634: codebase inventory and cleanup proposal", ""),
     ("Goal", "Show what is in the lucia repository and the nanose_ml bucket, what is used, and propose a cleanup. "
              "Nothing is changed yet: the cleanup itself is a later ticket."),
-    ("How to review", "1. Problems: read each problem and its evidence; pick an option where there is one. "
-                      "2. Your rows: filter 'Owner (proposed)' for your name on Code, Scripts, Notebooks, Configs, "
-                      "Branches and Bucket; answer in 'Owner answer'. 3. Must keep working: say how often you use each item. "
-                      "4. Proposed layout: agree or change."),
+    ("How to review", "1. Files must still work after fix: answer 'Do you still use this?' for every row you run, not only rows "
+                      "with your name. Your answers decide what must be protected and what can be removed. "
+                      "2. Problems: Avichai decides each problem (pick an option where there is one); Gilad comments. "
+                      "3. Your rows: on Code, Scripts, Notebooks, Configs, Docs and root, Branches and Bucket, filter "
+                      "'Owner (proposed)' for your name and answer in 'Owner answer'. "
+                      "4. Proposed layout: Avichai agrees or changes the overall target."),
     ("Answers", "Agree / Change / Keep instead / Remove instead. Use Comment for details."),
     ("Owner (proposed)", "Personal notebook and bucket folders: the folder's person. Everything else: main author in git "
                          "history. Please correct it if wrong."),
@@ -340,5 +347,9 @@ for name in wb.sheetnames:
         for row in wb[name].iter_rows(min_row=2, max_col=2):
             for c in row:
                 c.fill = PROBLEM
+# Sheet order set by Tram on 2026-12-07 (review order: usage first, then problems, then file rows).
+ORDER = ["Read me", USE_SHEET, "Problems", "Code", "Scripts", "Notebooks", "Docs and root", "Configs",
+         "Branches", "Bucket", "Proposed layout"]
+wb._sheets.sort(key=lambda ws: ORDER.index(ws.title))
 wb.save(OUT)
 print("saved", OUT, {n: wb[n].max_row - 1 for n in wb.sheetnames})

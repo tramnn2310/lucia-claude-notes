@@ -15,11 +15,13 @@ import openpyxl
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.utils import get_column_letter
 
+# Renamed by Tram on 2026-12-07 (was "Must keep working").
+USE_SHEET = "Files must still work after fix"
 TABS = ["Code", "Scripts", "Notebooks", "Configs", "Docs and root", "Branches", "Bucket"]
 ANSWERS = '"Agree,Change,Keep instead,Remove instead"'
 DROPDOWNS = {  # sheet: (column header, list)
     **{t: ("Owner answer", ANSWERS) for t in TABS},
-    "Must keep working": ("Do you still use this?", '"Yes, weekly,Yes, rarely,No"'),
+    USE_SHEET: ("Do you still use this?", '"Yes, weekly,Yes, rarely,No"'),
     "Proposed layout": ("Your choice", ANSWERS),
 }
 COL = "Needs decision"
@@ -30,8 +32,9 @@ def needs_decision(sheet, row, h):
     decision = (get("Proposed decision") or "").strip()
     if sheet == "Branches" and decision == "Delete (merged)":
         return False
-    # "Keep ..." needs no answer; "(see Must keep working)" is asked on that tab instead.
-    asks = decision and not decision.startswith("Keep") and "see Must keep working" not in decision
+    # "Keep ..." needs no answer; "(see <USE_SHEET>)" is asked on that tab instead (old name kept for old files).
+    asks = (decision and not decision.startswith("Keep")
+            and f"see {USE_SHEET}" not in decision and "see Must keep working" not in decision)
     return bool(get("Flags") or get("Problem") or asks)
 
 
@@ -80,7 +83,7 @@ def main(path):
         "Code, Scripts, Notebooks, Configs, Docs and root, Branches and Bucket show only rows "
         "that need a decision ('Needs decision' = yes): a flag, a problem, or a proposed "
         "decision other than Keep. Merged branches are one grouped decision (Problems, P8); "
-        "unflagged personal notebooks are asked on 'Must keep working'. "
+        f"unflagged personal notebooks are asked on '{USE_SHEET}'. "
         "Clear the filter on 'Needs decision' to see every row.")
     for c in ("A", "B"):
         src, dst = rm[f"{c}8"], rm[f"{c}9"]

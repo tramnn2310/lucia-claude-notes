@@ -1,0 +1,135 @@
+# SW-634 follow-ups that need no decision (2026-12-07)
+
+Work done after the review meeting while decisions are pending. Read-only checks; nothing in `lucia` or the
+bucket was changed. Workbook: `.claude.local/docs/SW-634_codebase-inventory.xlsx`.
+
+## P2: are the copies really identical? (bucket metadata only, 2026-12-07)
+
+Compared name, size, CRC32C and MD5 of every object (`gcloud storage objects list`; no file was read).
+
+| Copy | Original | Objects | GB | Result |
+|---|---|---|---|---|
+| `model_runs/avichait/lucia_197` | `model_runs/eran/H218_G45_NZ_TI12_PWBASE_TWO_RF29_20261129` | 1,175 | 2.80 | all identical |
+| `model_runs/avichait/reliv_56` | `model_runs/eran/ERAN57_BP_W4_a050_XGB_REPORTS_PACK` | 750 | 0.32 | all identical |
+| `model_runs/avichait/reliv_61` | `model_runs/eran/TYPE1_61_BP_W3_EE_gz350_650_SIX` | 459 | 0.45 | all identical |
+
+- **Proven:** the 2,384 `avichait` objects are byte-identical copies (every object has an MD5). Deleting
+  `model_runs/avichait/` loses nothing that is not in `model_runs/eran/`.
+- **New:** `model_runs/avichai/{lucia_197, reliv_56, reliv_61}` *also* contain Eran's files (2,745 objects,
+  3.6 GB identical in content), mixed with Avichai's own work that exists nowhere else
+  (`retrained_with_joblibs/`, `retrained_with_joblibs_UNVERIFIED/`, `README_REPRODUCE.md`,
+  `investor_report_model_56.docx`, a label-scheme JSON). These folders cannot be deleted as a whole; only the
+  copied subfolders (`extractions/`, `master_run/`, `analysis_reports/`, `oof_cell/`, `clinical_pin/`) can,
+  after Avichai confirms his work does not point at them.
+
+## P1: why 91 (now 103) runs have no `dataset` block
+
+Read only the key names and the input paths of the 107 `manifest.json` files in `model_runs/eran/`.
+
+- **They are not an older format.** All 103 are written by the current code, `PipelineRun.to_manifest`
+  (`src/core/v2_pipeline_run.py:202`): the run-folder record. The `dataset` block is added only by the
+  config-driven runner (`manifest_metadata`, `src/core/config/model.py:104`), i.e. `lucia_pipeline.py run` with a
+  dataset config. 52 of the 103 also record git branch/commit/dirty.
+- **Root cause:** all 103 ran on Eran's VM (`run_path` under `/home/eranf`) from **local pickle files**, not a
+  published dataset: 73 from `/home/eranf/data/GILAD/clinical_data_pickle_files`, 30 from a local
+  `.local_artifacts/shadowing_healty_da...` folder. The folders were then copied to the bucket, not published with
+  `publish-results`.
+- **Correction to the P1 count:** they are not 103 separate runs. They are fold or cell runs (for example
+  `folds/r1f01/`) inside **8 experiment folders**: `HEALTY_TYPE2_3models` (30), `H218_..._RF29_20261129` (20),
+  `ABMERGE_..._20261102` (11), `ERAN57_BP_W4_...` (10), `TYPE1_61_BP_W3_...` (10),
+  `TYPE1_61_CROP_..._20261102` (10), and two new ones from 2026-12-06 (`LUCIA1445_FULL_CROP_...` 10,
+  `LUCIA1445_FULL_TIMEHALF_...` 2). The step-4 figure "about 104 distinct runs" counted each fold as a run.
+- **Effect on the options:** these runs cannot be made listable by publishing them, because it is unknown which
+  published dataset (if any) the local pickles correspond to. Option A for old runs is only possible if Eran can
+  name the dataset for each experiment; otherwise option C (an index of where they are) fits.
+
+## P9: which runs use the 5 datasets without a manifest
+
+| Dataset folder | Contents (names, sizes) | Referred to by |
+|---|---|---|
+| `lucia/datasets/LI_TYPE2_BP` | `..._with_state.pkl` 6.8 MB, `_meta.json`, `_manual_drops.json` | `lucia/results/LI_TYPE2_BP/` (84 objects) |
+| `lucia/datasets/RI_TYPE2` | `RI_TYPE2.pkl` 1.6 MB, `_meta.json`, `_manual_drops.json` | probably `lucia/results/RI_TYPE2_BP/` (270 objects); the names differ, so the link is a guess |
+| `lucia/datasets/RI_LI_TYPE2_BP` | `..._with_state.pkl` 23.7 MB, `_meta.json` | nothing in the bucket or repo |
+| `lucia/datasets/BB_type2_additional_cadidates_2026_12_03` | one 3.7 KB zip | nothing in the bucket or repo |
+| `relive/datasets/eran_abmerge_rest75_exactonset` | `features/features_all.pkl` 8 MB + `SHA256SUMS.txt` | nothing by name; it is a **feature table**, not a raw dataset |
+
+Search: object names in the whole bucket (15,865), the 107 run records above, and `git grep` in lucia.
+None of the 5 is named in the repo. Step 4 found that the two results folders hold mostly Eran's audit
+spreadsheets (3 per experiment). Proposal input: only `LI_TYPE2_BP` and `RI_TYPE2` have results; the other 3 are
+not used by anything found, so "publish what is used" means 2 datasets, and the owner decides about the other 3.
+
+## P8: are unmerged branches already on master in content?
+
+Method: for each remote branch not merged into `origin/master` (59 on 2026-12-07; 58 on 2026-12-04), compare
+every file the branch changed since its merge-base with master's current version of that file (blob hash).
+A branch whose changed files all match master is "on master in content" even if its commits are not.
+
+- **None of the 59 is fully on master in content.** The list owners must answer cannot be shortened this way.
+- **`tony/unified-model-dashboard-cloudbuild` is not fully on master**, although Tony said so on SW-624.
+  `model_dashboard/service/app.py` matches master; `cloudbuild.yaml` does not: the branch has an extra build
+  step `allow-service-to-run-model-dashboard-builder` (grants the Cloud Run service permission to run the
+  dashboard builder job, `roles/run.jobsExecutorWithOverrides`) that master lacks. Ask Tony whether that
+  permission is set some other way before deleting the branch.
+- **4 branches have a separate history** (no common commit with master; all start from root `c7997709`,
+  2026-01-21, while master starts from `d5fd0e09`): `eran/hive_tsf_blind_on_lab`,
+  `eran/pipeline_for_lab_without_data2`, `gilad/limonene_spiking`, `save_trying` (50-73 commits each, last
+  commits 2026-04 to 2026-08). They cannot be merged normally; owners decide keep (as a record) or delete.
+
+## P7: exact stale places in the docs
+
+Method: every `docs/*.md` and `README.md` checked for (a) repo paths that do not exist on master and (b)
+`lucia_pipeline.py` subcommands or options the CLI does not define. Examples a reader is meant to create
+(`configs/experiments/my_experiment.yaml`) are left out.
+
+| Doc | Stale places | Kind |
+|---|---|---|
+| `PIPELINE_V2_ARCHITECTURE.md` | L131-195 bucket layout (`sites_` level, `models/` prefix not in the bucket); L376 links `docs/LAB_PIPELINE_END_TO_END.md` (does not exist); L769 `configs/manifests/artifacts` (does not exist) | Reference doc: update |
+| `pipeline_v2_configuration.md` | L152-155, L172, L397: a "lab route" (`configs/lab_pipeline/lab_default.yaml`, `scripts/run_lab_pipeline.py`, `scripts/build_lab_reports.py`, `docs/LAB_PIPELINE_END_TO_END.md`) that has never been on master (no deletion in history; likely on an unmerged branch) | Reference doc: remove or mark "not merged" |
+| `shared_datasets.md` | L98 `notebooks/General/algo_data_download.sh` (deleted 2026-11-03 by Avichai); L155 `notebooks/scripts` (does not exist) | Reference doc: update |
+| `pipeline_v2_canonical_modules.md` | Lists 5 non-canonical modules; 4 are already deleted | Reference doc: update |
+| `PIPELINE_V2_MERGE_HANDOFF.md` | 35 places: `oof` and `download-dataset` subcommands, `src/core/oof_runner.py`, 11 `notebooks/gilad/pipeline_v2_*` notebooks, `notebooks/eran/` | Handoff record of a 2026-11-01 merge: label as historical, do not update |
+| `REPRESENTATION_PROJECT_ONBOARDING.md` | L361 `notebooks/gilad/lts_shapelets_type2.ipynb` | Update one line |
+| `TYPE1_61_CROP_WP_M1_A070_PW2_HANDOFF.md` | L189 `scripts/run_nafld_final_only_1_16cell.py` | Handoff record: label as historical |
+| `pipeline_review_findings.md` | 14 old paths | Findings log describing past state: leave as is |
+
+`PIPELINE_V2_USER_GUIDE.md`, `NOTEBOOK_MIGRATION.md`, `SCHEMA_COLUMNS.md`, `PIPELINE_V2_OOF_TSF_MRMR.md` and
+`Gilad relive beta pipeline run.md` were flagged in step 3 only because a file they name changed later; this check
+found no broken path or command in them. Whether their *descriptions* still match the code needs a read-through.
+
+## P3 + P4: draft cleanup ticket (not created in Jira yet)
+
+**Title:** SW-634 follow-up: archive non-runnable notebooks and unused code
+
+**Scope**
+- P3 (Tram's choice A): keep the 19 notebooks whose imports no longer exist as an archive, labelled not runnable.
+  - 17 are already in `notebooks/lenny/archive/`: add a `README.md` there saying the notebooks are kept for
+    reference and cannot run on current master.
+  - 2 are in `notebooks/avichai/` (`label_scheme_import.ipynb`, `lucia_data_analize.ipynb`): move to
+    `notebooks/avichai/archive/` with the same README, after Avichai confirms.
+- P4 (Tram's choice B): move unused and one-off code to an archive folder, after each owner confirms:
+  - Scripts: the 4 `pin_*` scripts (Eran) and `lucia_pipeline_parallel.py` (Gilad) to `scripts/archive/`.
+  - Code: `src/core/feature_selection_stable.py` (Eran; nothing uses it).
+  - Configs: `configs/experiments/feature_selection_mrmr_consensus.yaml` (Eran),
+    `configs/pipeline/example_run_relive.yaml` (Gilad), unless the owner keeps it as an example.
+- Out of scope: items whose owner answers "keep"; `src/core/ensemble_decisions.py` (documented as a manual tool
+  in `HOLDOUT_TRAINING.md`) unless Gilad says remove; `Feature_Extraction_BB_June3_LUCIA.py` (7 notebooks still
+  import it); the other P4-row modules with "Owner: keep or remove" (`sensor_fusion.py`,
+  `site_leading_features.py`, `heat_vis.py`) until their owner answers.
+
+**Definition of Done**
+- Every moved file has an owner confirmation recorded in the workbook ("Owner answer").
+- Archive folders exist with a README stating "not maintained, may not run".
+- Nothing outside the archive imports or names a moved file (re-run `scripts/sw634/inventory.py`).
+- Pipeline tests pass; the `Files must still work after fix` items answered "Yes" still run.
+- Docs that named a moved file are updated (P7 list below).
+
+**Open points before creating it**
+- Moving `src/` modules into an archive folder breaks any import of them. For `src/`, deleting (kept in git
+  history) may be cleaner than an archive folder; check with Gilad.
+- Do run records or reports name the `pin_*` scripts (dataset reproduction)? If so, archiving keeps them findable.
+- **Correction to step 3:** `pin_type278_gilad_datasets.py` is *not* named nowhere.
+  `tests/unit/test_gilad_cut_window.py:23` imports `apply_short_trace_cut_overrides` from it by bare module name
+  (the test puts `scripts/` on the import path; the inventory resolver only matched `scripts.`-style imports).
+  Moving it breaks that test: either move the function into `src/` first, or archive the test with it. The other
+  3 `pin_*` scripts, `lucia_pipeline_parallel.py` and `feature_selection_stable.py` are named nowhere else
+  (`grep`, 2026-12-07).

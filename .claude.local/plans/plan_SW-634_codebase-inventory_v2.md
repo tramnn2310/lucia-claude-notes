@@ -167,3 +167,11 @@ Steps 2-4 scripted: about 1 day. Sheet draft: 0.5 day. Owner review and agreemen
 - 2026-12-04: option B: the draft workbook stays a private working file. Committed on lucia branch
   `tram/sw-634-codebase-inventory` (2eca67b, `git add -f` since `*.xlsx` is ignored) and pushed. No PR.
   When the workbook is complete, Tram moves it to OneDrive to share and deletes the branch.
+- 2026-12-07: workbook moved to `.claude.local/docs/` (lucia branch copy no longer used). Review meeting held.
+  Read-only follow-ups done (P1, P2, P7, P8, P9 checks, P3/P4 ticket draft): `notes/SW-634_followups_v1.md`.
+  Corrections: P1 count (Eran's dataset-less records are fold/cell runs in 8 experiments), P4 (`pin_type278` is
+  imported by a test), Tony's dashboard branch not fully on master. SW-624 on hold; dashboard cleanup is P11 here.
+  Tram renamed the sheet "Must keep working" to "Files must still work after fix".
+  Follow-up tickets created, each "relates to" SW-634, assigned to Tram, To Do: SW-646 branch cleanup,
+  SW-647 bucket cleanup, SW-648 repository cleanup (after SW-646), SW-649 documentation update (after SW-647 and
+  SW-648). A "fix now" docs PR (definite broken references in 4 docs) is planned for later.

@@ -36,6 +36,9 @@ Repo: lucia master `3bb79ed` (fetched 2026-12-04). Script: `.claude.local/script
   2026-07-07; `requirements.txt` is named nowhere; the lock file is named in 8 places.
 - **Dashboard:** `model_dashboard/` stands alone (nothing in `src` imports it), last changed 2026-09-19,
   one author; Tony's unmerged dashboard branch and Gilad's holdout grid dashboard also exist (SW-624).
+  Update 2026-12-07: SW-624 is ON HOLD; Gilad asked Tram to clean up the dashboard, so it is part of this
+  ticket (workbook P11). Tony said on SW-624 that `model_dashboard/` on master is the current version (runs on
+  Cloud Run) and his branch's changes are all on master. Open: does Gilad still need the grid dashboard?
 - **Notebooks:** 62; 45 import repo modules. `notebooks/lenny/archive` (18) is already an archive.
   Personal folders: avichai 16, gilad 13, lenny 18, General 2; `pipeline/` 13 (thin and full, per
   `NOTEBOOK_MIGRATION.md`).
@@ -161,6 +164,9 @@ scratchpad; nothing saved but counts). "Listable" uses the same test as `discove
 | Dataset manifests | 13 standard (lucia 8, relive 5) + 2 in other formats | 0 |
 | Derived report | 2 | 0 |
 
+- **Correction 2026-12-07:** Eran's dataset-less records are fold/cell runs inside 8 experiments, not separate
+  runs, and they are not an older format (see `notes/SW-634_followups_v1.md`, P1). In experiments, `runs list`
+  sees 3 of roughly 20. The original count follows.
 - **Distinct top-level runs: about 104.** 13 in the listable format (after removing the copy) and 91 distinct
   `run_name`s without a `dataset` block. All 91 come from Eran's folder; the 40 in `avichai` and the 40 in
   `avichait` reuse Eran's run names, i.e. copies (most sit in `.../extractions/` folders).
