@@ -133,3 +133,39 @@ found no broken path or command in them. Whether their *descriptions* still matc
   Moving it breaks that test: either move the function into `src/` first, or archive the test with it. The other
   3 `pin_*` scripts, `lucia_pipeline_parallel.py` and `feature_selection_stable.py` are named nowhere else
   (`grep`, 2026-12-07).
+
+## P11 dashboard check (2026-12-08)
+
+**1. Does `model_dashboard.builder` work on a Pipeline V2 run?** Partly.
+- Ran the builder (master, `builder_requirements.txt`) on a made-up V2-shaped folder (no real data):
+  `full_results_<suffix>.csv` + `patient_level_statistics_<suffix>.csv`, as `src/core/stages/holdout.py:1314-1322`
+  writes them. It finds the run, writes the bundle, no missing expected files.
+- **Gap 1, metrics:** `_parse_full_results` (`breath_v2_adapter.py:212`) reads only `Train_*` and `Validation_*`.
+  V2 writes `Test_*` too (`src/core/train.py:342`). Test results are never shown, and the headline is empty when a
+  run has no validation set.
+- **Gap 2, old-pipeline files:** half of the patterns (`excel/blind/*_TEST.xlsx`, `models/model_blind_*`,
+  `roc_points.csv`) are from the old `breath_pipeline_v2`; nothing on master writes them. V2-only files
+  (`trace_level_statistics_*`, `predictions_long_all_holdouts.parquet`, `selected_features_*`,
+  `file_write_time_*`) are not read. So no ROC curve for V2 runs unless an HTML report holds one.
+- Minor: on Windows a local output folder that does not exist yet is taken as a bucket path
+  (`storage.py:parse_location`). Linux/Cloud Run not affected.
+- No tests for `model_dashboard/` on master.
+
+**2. Grid dashboard (`gilad/relive_type5_beta`, `src/visualization/holdout_grid_dashboard.py`, 944 lines, last
+commit 2026-12-03)** is a different tool, not a duplicate:
+- Live, local Dash app on the VM while a holdout grid trains (`grid_cells.json`, `holdout.log` progress,
+  `permutation_metrics.csv` per holdout). `model_dashboard` is a Cloud Run catalog of finished runs from GCS.
+- Interactive per model: `low_acc` slider, draggable ROC operating point applied to train/validation/test/
+  estimation, pooled as the `model_reports` stage does. `model_dashboard` draws a fixed greyzone sweet-spot chart.
+- Has its own doc (`docs/HOLDOUT_GRID_DASHBOARD.md`) and launcher scripts; not on master.
+
+**3. Tony's build step (P8 correction).** Master removed it on purpose: commit `40326c1` (2026-11-03, Tony,
+"Remove model dashboard IAM binding step from Cloud Build"). The README on master says the CI account cannot set
+IAM policy and the permission is granted once by hand. Tony's branch stops at 2026-09-19, before that commit, so
+the "extra step" is old code, not missing work. The branch has nothing master needs.
+
+**Proposal input for P11 (for the Gilad/Avichai decision):**
+- Keep `model_dashboard/` as the shared viewer; fix the adapter for V2 (read `Test_*`, V2 file names), drop the
+  old-pipeline patterns, add tests.
+- Grid dashboard: Gilad decides whether it goes to master as a separate live tool (with its doc) or stays on his
+  branch.
