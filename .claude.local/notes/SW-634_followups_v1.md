@@ -48,7 +48,7 @@ Read only the key names and the input paths of the 107 `manifest.json` files in 
 | Dataset folder | Contents (names, sizes) | Referred to by |
 |---|---|---|
 | `lucia/datasets/LI_TYPE2_BP` | `..._with_state.pkl` 6.8 MB, `_meta.json`, `_manual_drops.json` | `lucia/results/LI_TYPE2_BP/` (84 objects) |
-| `lucia/datasets/RI_TYPE2` | `RI_TYPE2.pkl` 1.6 MB, `_meta.json`, `_manual_drops.json` | probably `lucia/results/RI_TYPE2_BP/` (270 objects); the names differ, so the link is a guess |
+| `lucia/datasets/RI_TYPE2` | `RI_TYPE2.pkl` 1.6 MB, `_meta.json`, `_manual_drops.json` | ~~probably `lucia/results/RI_TYPE2_BP/`~~ **corrected 2026-12-08:** nothing found; `results/RI_TYPE2_BP/` used a different, local-only pickle (see below) |
 | `lucia/datasets/RI_LI_TYPE2_BP` | `..._with_state.pkl` 23.7 MB, `_meta.json` | nothing in the bucket or repo |
 | `lucia/datasets/BB_type2_additional_cadidates_2026_12_03` | one 3.7 KB zip | nothing in the bucket or repo |
 | `relive/datasets/eran_abmerge_rest75_exactonset` | `features/features_all.pkl` 8 MB + `SHA256SUMS.txt` | nothing by name; it is a **feature table**, not a raw dataset |
@@ -169,3 +169,46 @@ the "extra step" is old code, not missing work. The branch has nothing master ne
   old-pipeline patterns, add tests.
 - Grid dashboard: Gilad decides whether it goes to master as a separate live tool (with its doc) or stays on his
   branch.
+
+## P9 follow-up: how the unpublished datasets were filtered (2026-12-08)
+
+Asked in the 2026-12-08 meeting. Method: GCS MD5 of every object under `datasets_models/{lucia,relive}/datasets/`
+(128); keys, paths, hashes and counts of the `_meta.json` files and published `manifest.json` files. No pickle opened.
+(The first structure print also showed the first entry of the two `_manual_drops.json` lists, which holds
+pseudonymous patient IDs; those files were deleted locally and the IDs are not recorded here.)
+
+- **No exact copies:** no unpublished pickle has the same MD5 as any published file. All are derived files.
+- **`LI_TYPE2_BP` (traceable).** `_meta.json` records `source_gcs_uri` =
+  `lucia/datasets/clinical-li-site1-ri-site1-2026-11-03/data/full_LI-Site1_2026-11-03.pkl`, and its `source_sha256`
+  matches that file's sha256 in the published manifest (the identical file is also in `clinical-all-sites-2026-11-05`).
+  Filter recorded in the meta: breath 2, sensor `type_2`; validity reasons (SHADOWING, scan not complete,
+  small spike); a length gate (campaign `above` 122 vs global default 90); manual drops from a local file
+  (`/home/eranf/data/lucia_ds_scan/li_b2_manual_drops.json`; uploaded copy: 2 whole exams, 86 channels dropped,
+  72 channels force-included); 2 late drops. Result: 388 traces, 72 patients, 73 exams.
+- **`RI_TYPE2` (not traceable).** `_meta.json` has no source URI or source hash. Its input is a local file
+  (`source_measurements` = `/home/eranf/data/lucia_ds_scan/ri_b2_rise.pkl`); manual drops from a local file
+  (uploaded copy: 5 whole exams, 36 channels, 21 force-included). 938 traces, 104 patients, 109 exams. Which
+  published RI-Site1 file it came from is not recorded: only Eran can say.
+- **Correction: `results/RI_TYPE2_BP/` does not use `RI_TYPE2`.** `RI_LI_TYPE2_BP_meta.json` names a separate pickle
+  `RI_TYPE2_BP_with_state.pkl` (sha256 `c8148dff...`, 937 traces), which is **not in the bucket at all** (searched
+  by name). `RI_TYPE2` in the bucket is a different file (sha256 `9e148fa0...`, 938 traces). So the RI results
+  were trained on a dataset that exists only on Eran's VM.
+- **`RI_LI_TYPE2_BP`:** union of the local-only `RI_TYPE2_BP` and `LI_TYPE2_BP` (hash matches the bucket copy).
+  1,325 traces, 176 patients. Used by nothing found.
+- **`eran_abmerge_rest75_exactonset`:** a feature table with its own `SHA256SUMS.txt`; no source recorded.
+- **`BB_type2_additional_cadidates_2026_12_03`:** one 3.7 KB zip, no metadata; owner unknown.
+- Pattern: these follow the `pin_*` scripts (filtered copy + `_meta.json` with source and hash), but were made on
+  Eran's VM and uploaded by hand, not published. `lab-pins-2026-09-26` shows pins *can* be published with a manifest.
+
+**Proposal input for P9:**
+- `LI_TYPE2_BP`: can be published as is: the source is a published file and the filter is recorded.
+- `RI_TYPE2` / `RI_TYPE2_BP`: ask Eran (a) which published RI-Site1 file was the source, (b) to upload
+  `RI_TYPE2_BP_with_state.pkl`, the file the RI results actually used. Without (b) those results cannot be reproduced
+  from the bucket.
+- The 3 unused ones: owner decides (keep, publish or remove).
+
+## Broken test on master (found 2026-12-08)
+
+`tests/unit/test_protocol6_con_fact.py` imports `scripts.protocol6_con_fact`, which is not on master (nor on
+`tram/sw-589-training-defaults`). The unit test run stops at collection unless it is skipped. Candidate for SW-648
+(test without its script) or the owner; the test came in with `cf21806` (2026-11-01, Avichai, "notebook updates"); the script is on no branch at all (`git log --all`), so it was never committed.
