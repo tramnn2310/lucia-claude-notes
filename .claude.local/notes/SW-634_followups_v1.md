@@ -212,3 +212,53 @@ pseudonymous patient IDs; those files were deleted locally and the IDs are not r
 `tests/unit/test_protocol6_con_fact.py` imports `scripts.protocol6_con_fact`, which is not on master (nor on
 `tram/sw-589-training-defaults`). The unit test run stops at collection unless it is skipped. Candidate for SW-648
 (test without its script) or the owner; the test came in with `cf21806` (2026-11-01, Avichai, "notebook updates"); the script is on no branch at all (`git log --all`), so it was never committed.
+
+## Saved V2 models lose their metadata (found 2026-12-09, SW-642 workstream 3)
+
+Pipeline V2 holdout training saves each model with `save_trained_model` (`src/core/train.py:206`). It writes only
+the `.joblib` model file. `run_classification_analysis_v2` builds a metadata dict for every saved model
+(`train.py:1947-1965`: `group1`, `group2`, `group_mapping`, `columns_features`, `target_column`,
+`val_file_write_times`, `test_file_write_times`, `threshold`, `threshold_metric`, `shuffle_labels`, `val_size`) and
+passes it in, but `save_trained_model` only puts it into `model_data` and never writes it: the write is commented
+out (`train.py:241-243`). So per-model training details (validation/test files, threshold settings) are lost.
+The threshold itself survives inside the fitted model (`ThresholdClassifier.threshold_`).
+- `src/utils/model_utils.py` (`save_model`, `_metadata.json`) is used only by the old V1 `run_classification_analysis`
+  (`train.py:581`), not by V2.
+- Not fixed in SW-642 (Tram, 2026-12-09). SW-642 only writes one `provenance.json` per `holdout_XX/model_weights/`
+  folder (run, data, config, code, environment). Candidate owner: the saved-model / release package work (SW-630).
+- Not yet in `docs/pipeline_review_findings.md`: adding a row from the SW-642 branch would conflict with the open
+  SW-589 PR branches that edit that file. Add it after they merge.
+
+## More findings from SW-642 (2026-12-09, not fixed)
+
+Found while adding run and model provenance on `tram/sw-642-run-provenance`. None is caused by SW-642; each is
+existing behaviour on master.
+
+1. **Dataset checksum mismatch is not detected.** On the config route the config can give `dataset.checksums`
+   (e.g. `61_TYPE1.pkl: <sha256>`), and the run may load a different local pickle. SW-642 records both values
+   (`dataset.checksums` and `input_data[].sha256`) but only fills empty entries, so a mismatch passes without a
+   warning. Question B below.
+2. **`feature_run_path` is an absolute local path in the holdout manifest** (`holdout.py` manifest block,
+   `str(feature_run.feature_run_path)`, resolved with `.resolve()`). After the run folder is copied to the bucket or
+   another machine the path points nowhere; only `base_run_id` and `feature_run_id` still link the runs. Question D.
+3. **Two unit tests fail on Windows on clean master:**
+   `test_delete_pipeline_run.py::test_resolve_run_dir_accepts_a_home_relative_lucia_runs_path` and
+   `test_visualization_stage.py::test_visualization_skips_unavailable_optional_report_inputs`. The second compares
+   a path with `'/visualization/valid'` and fails on `\` separators; the first is probably the same kind of problem
+   (not investigated). Checked in a clean `origin/master` worktree on 82104.
+4. **Outdated `create_run` docstring** (`src/core/v2_pipeline_run.py:306`): it says to call `create_run` from
+   `pipeline_v2_preprocessing.ipynb`, which no longer exists; master notebooks use `create_run_from_config`. Minor,
+   but it points readers to the direct route.
+
+### Open questions from SW-642
+
+- **A. Phase out the direct route?** (Avichai; Tram raises it in the daily 2026-12-09.) Runs started with
+  `create_run` and only a pickle path record no dataset, config or owner; 15 older branches still start runs this
+  way. Proposed order: first let a config describe a derived local dataset, then make `create_run` internal.
+  Details: `plans/plan_SW-642_run-record-provenance_v1.md`, "Follow-up".
+- **B. Should a dataset checksum mismatch warn?** (Tram / Avichai.) Finding 1 above. It would follow the same
+  warn-not-block rule as a missing checksum and is a few lines in `create_run`.
+- **C. Who fixes the lost per-model metadata?** (Tram.) Section "Saved V2 models lose their metadata" above;
+  suggested owner: the saved-model / release package work (SW-630).
+- **D. Store `feature_run_path` relative to the run folder?** (Tram.) Finding 2 above. The base run and the
+  feature run live in the same run folder, so a relative path (`feature_runs/<id>`) would survive copying.
