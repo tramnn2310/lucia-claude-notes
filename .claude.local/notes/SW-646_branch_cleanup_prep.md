@@ -4,6 +4,50 @@ Re-checked against `origin/master` (`3bb79ed`) on 2026-12-08: 100 remote branche
 Every branch the workbook marks "Delete (merged)" is still fully merged (no commits that master lacks), and
 no other branch is. Nothing has been deleted.
 
+## Done 2026-12-10: 54 branches deleted from Bitbucket (Tram approved; Gilad's answers in the workbook)
+
+Re-checked right before deleting (after `fetch --prune`); each delete used `--force-with-lease` on the recorded
+commit, so a branch that had moved would not have been deleted. Bitbucket: 102 branches before, 48 after.
+
+- **39 merged** (Wave 1 table below): every commit already in master.
+- **6 covered** (Gilad: delete): every change is already on `gilad/relive_type5_beta` or `gilad/lenny_archive`
+  (`git cherry`: 0 missing).
+- **9 legacy** (Gilad: "Legacy code before pipeline"): 138 commits not on any other branch. Kept as tags
+  `archive/<branch>` (pushed and checked on Bitbucket before deleting).
+
+Restore any of them: `git push origin <commit>:refs/heads/<branch>` (legacy: `git push origin
+archive/<branch>^{}:refs/heads/<branch>`).
+
+| Group | Branch | Commit ID |
+|---|---|---|
+| covered | gilad/pipeline_sensor_clusters | `09a6a7a0540b` |
+| covered | gilad_pr_9_NOV | `afb4dd2bd23b` |
+| covered | lenny/post_pipeline | `280b3509b4ef` |
+| covered | lenny/new_pipe | `ac4fc3c74ff4` |
+| covered | lenny/data_change_may | `84bf5725cbca` |
+| covered | lenny/adding_tuning | `cc22a5b2822f` |
+| legacy | gilad/limonene_spiking | `e05bf763b63b` |
+| legacy | gilad/Lucia_jan11 | `d1c182e60cae` |
+| legacy | gilad_clustering | `41a8b27ddd70` |
+| legacy | gilad/url_embeddings | `fe00e8ddac9a` |
+| legacy | NFLD_aug24_results | `affa95f4bd4d` |
+| legacy | veiwing_AN_data | `daef09bd706b` |
+| legacy | gilad/spiking_master_merge | `d5bea7fb30e8` |
+| legacy | gilad/Lucia_results_updated_jan11 | `9324f4b81855` |
+| legacy | per_patient_analysis | `fddef7bdb472` |
+
+**2026-12-10, Tony's 4 branches deleted** (Tony: delete; he re-pushes from his local copy if needed). 44 left.
+
+| Branch | Commit ID | Commits not in master |
+|---|---|---|
+| tony/unified-model-dashboard-cloudbuild | `0bbb75ee1825` | 3 |
+| lab_experiment_query | `99b1186d1e29` | 1 |
+| tony/upgrade_investigate_in_cloud | `bee3008f08c0` | 2 |
+| tony/create_spiking_pipeline | `5fe7374d8aa6` | 2 |
+
+Still open: `avichai/notebook_updates` (last commit by Tony, named Avichai's), Eran's stale branches, Avichai's 2
+stale. Gilad kept `gilad/lenny_archive` and `pipeline_v2_pr_clean_code` (merge later; SW-651).
+
 ## Wave 1: the 39 merged branches (ready; needs Avichai's OK on P8)
 
 Safe: every commit on them is already in master. The last commit ID is kept here so any branch can be restored:
