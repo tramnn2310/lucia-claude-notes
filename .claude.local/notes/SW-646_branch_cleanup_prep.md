@@ -45,8 +45,19 @@ archive/<branch>^{}:refs/heads/<branch>`).
 | tony/upgrade_investigate_in_cloud | `bee3008f08c0` | 2 |
 | tony/create_spiking_pipeline | `5fe7374d8aa6` | 2 |
 
-Still open: `avichai/notebook_updates` (last commit by Tony, named Avichai's), Eran's stale branches, Avichai's 2
-stale. Gilad kept `gilad/lenny_archive` and `pipeline_v2_pr_clean_code` (merge later; SW-651).
+**2026-12-11, Avichai's 4 branches deleted** (workbook Owner answer "Remove instead"). Each kept as tag
+`archive/<branch>`, checked on Bitbucket before deleting. 39 left.
+
+| Branch | Commit ID |
+|---|---|
+| avichai/eran-reproduction-check | `fa22f8463be7` |
+| avichai/signal_humid_combination | `d10c1a8e5a45` |
+| avichai/Lucia_jan11_from_lenny | `d5ac40578764` |
+| avichai/add_cloud_pipeline | `cc73e6ee725f` |
+
+Avichai keeps `avichai/lucia_and_reprots` ("Agree" with keep).
+Still open: `avichai/notebook_updates` (Status "delete" in the workbook, no Owner answer), `gilad/pipeline_dev`,
+Eran's branches. Gilad kept `gilad/lenny_archive` and `pipeline_v2_pr_clean_code` (merge later; SW-651).
 
 ## Wave 1: the 39 merged branches (ready; needs Avichai's OK on P8)
 
