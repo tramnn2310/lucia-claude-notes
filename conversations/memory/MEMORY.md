@@ -15,3 +15,5 @@
 - [Signal engineering and Tony's scope](signal-engineering-and-tony-scope.md) — ETL = signal engineering; release package phase needs no Tony input
 - [Jira comments under Tram](jira-comments-under-tram.md) — post Jira comments under Tram's name, in Tram's voice, after approval
 - [SW-624 dashboard is in SW-634](sw624-dashboard-in-sw634.md) — SW-624 ON HOLD; dashboard cleanup is SW-634 P11 (Gilad asked Tram)
+- [Link PR to Jira ticket](link-pr-to-jira-ticket.md) — after push + PR, make sure the PR is linked on its SW ticket
+- [model_runs folders stay](model-runs-folders-untouched.md) — Avichai: don't touch personal model_runs/ folders; publish data before running a model

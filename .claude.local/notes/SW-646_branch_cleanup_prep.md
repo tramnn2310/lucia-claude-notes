@@ -56,8 +56,12 @@ archive/<branch>^{}:refs/heads/<branch>`).
 | avichai/add_cloud_pipeline | `cc73e6ee725f` |
 
 Avichai keeps `avichai/lucia_and_reprots` ("Agree" with keep).
-Still open: `avichai/notebook_updates` (Status "delete" in the workbook, no Owner answer), `gilad/pipeline_dev`,
-Eran's branches. Gilad kept `gilad/lenny_archive` and `pipeline_v2_pr_clean_code` (merge later; SW-651).
+**2026-12-11, `avichai/notebook_updates` deleted** (Tony's 3 commits; Tram approved). Commit `88ce9d29a768`, kept as
+tag `archive/avichai/notebook_updates`. 38 left.
+
+**2026-12-14: `gilad/pipeline_dev` is kept** (Tram). No Gilad branch is left to act on.
+
+Still open: Eran's branches. Gilad kept `gilad/lenny_archive` and `pipeline_v2_pr_clean_code` (merge later; SW-651).
 
 ## Wave 1: the 39 merged branches (ready; needs Avichai's OK on P8)
 
