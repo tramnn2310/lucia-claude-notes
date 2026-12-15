@@ -11,7 +11,7 @@ metadata:
 Decided by Avichai, relayed by Tram on 2026-12-14:
 
 - Do not touch any person's folder under `model_runs/` in the `nanose_ml` bucket (Avichai's, Gilad's, Eran's, others). It is personal work and keeping it does no harm.
-- Each person must publish the data before running a model on it. Today the pipeline only warns; forcing it before training is the end goal. Tram said on 2026-12-14 that no ticket for this is needed now.
+- Each person must publish the data before running a model on it. Agreed: warn now, block later. Checked in the code 2026-12-15 (d96c2d9): there is NO unpublished-data warning yet; SW-642 only warns on a checksum mismatch when the config lists checksums. Tram said on 2026-12-14 that no ticket was needed, but that assumed the warning existed; on 2026-12-15 Tram had SW-666 created for the warning (not linked to SW-630); no ticket yet for blocking.
 
 **Why:** this narrows SW-647 (bucket cleanup): no publishing, indexing or deleting inside those folders. `create_run` still accepts any local pickle, as of 2026-12-14.
 

@@ -17,3 +17,4 @@
 - [SW-624 dashboard is in SW-634](sw624-dashboard-in-sw634.md) — SW-624 ON HOLD; dashboard cleanup is SW-634 P11 (Gilad asked Tram)
 - [Link PR to Jira ticket](link-pr-to-jira-ticket.md) — after push + PR, make sure the PR is linked on its SW ticket
 - [model_runs folders stay](model-runs-folders-untouched.md) — Avichai: don't touch personal model_runs/ folders; publish data before running a model
+- [Published models location](published-models-location.md) — Avichai 2026-12-15: published + API models in datasets_models/<study>/results/, old ones to results/archive/; not moved yet
