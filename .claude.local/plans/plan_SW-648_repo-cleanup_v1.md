@@ -68,3 +68,6 @@ Unit tests give the same failures as clean master (none new); nothing outside th
 - 2026-12-11: archived the 9 notebooks (`5119a5b`, pushed); 534 passed, 1 skipped. The conflict with
   `gilad/lenny_archive` is gone (git follows the renames). SW-648 Jira description still says "Delete".
   `C:/t648` (pytest temp folder) left on disk: its removal was blocked by a safety check.
+- 2026-12-15: Tram decided to keep `gilad/pipeline_v2_holdout_model_reports.ipynb` in place (the sheet says
+  "Remove"), because `run_holdout_reports_grid.py` runs it. No question to Gilad needed. SW-648 description now
+  says "archive". Definition of Done met; next step is Tram opening the PR.

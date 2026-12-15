@@ -16,3 +16,7 @@ Decided by Avichai, relayed by Tram on 2026-12-14:
 **Why:** this narrows SW-647 (bucket cleanup): no publishing, indexing or deleting inside those folders. `create_run` still accepts any local pickle, as of 2026-12-14.
 
 **How to apply:** treat `model_runs/avichait/` as keep too. Avichai had agreed to delete it in the workbook before this, so delete only if they reconfirm. See [[avichai-decides-release-package]].
+
+Scope confirmed by Tram on 2026-12-15: all of `model_runs/` stays, including the non-personal folders. Outside it, SW-647 publishes only the `LI_TYPE2_BP` dataset; the other 4 dataset folders without a manifest are left alone. Steps: `.claude.local/plans/plan_SW-647_bucket-cleanup_v1.md`.
+
+SW-647's main goal (Tram, 2026-12-15, from the 2026-12-14 meeting): organize the datasets so each records its source, filters and filtering methods, as Eran does by hand. Draft plan: `.claude.local/plans/plan_SW-647_dataset-lineage_v1.md`.
