@@ -1,6 +1,6 @@
 # SW-666 Warn when a run uses unpublished data (v1, 2026-12-15)
 
-Status: W1 approved (2480049). W2 docs pushed (02f9a47), waiting for Tram's review. One sentence left, after PR #71 merges (see Log).
+Status: PR #73 open and linked on SW-666. Master (PR #71, PR #72) merged into the branch (ec9efc6). All planned work done, waiting for PR review.
 Branch: `tram/sw-666-unpublished-data-warning` from `origin/master` (checked at d96c2d9), in a worktree.
 Goal: a run started on data that isn't published shows a warning, continues, and records it. Blocking comes later
 (no ticket yet).
@@ -107,3 +107,4 @@ loaded (master L447-461), and both edit `holdout.py`. Keep the change there to o
   The record also has `input_changes`. Training and holdout warn once per process.
 - 2026-12-15: Tram approved W1. Checked with the real command and bucket after the Python login: unpublished file and dataset without manifest both warn, run continues.
 - 2026-12-15: Tram asked to do W2 without waiting. Done in 02f9a47: configuration doc ("Unpublished data") and user guide. LEFT: after PR #71 merges, change "the pipeline doesn't check this" in `PIPELINE_V2_ARCHITECTURE.md` "Personal folders". If SW-666 merges first, do it in PR #71 instead.
+- 2026-12-16: PR #73 conflicted with PR #72 (two import lines in `preprocessing.py`); kept both. Fixed the "Personal folders" sentence from PR #71 in the same merge (ec9efc6). Tests pass. On the TramNN2 machine, long Windows paths break the tests: use venv `~/venvs/lucia`, a short `--basetemp`, and for `tests/system` a `\\?\C:\...` basetemp.
